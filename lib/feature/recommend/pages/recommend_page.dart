@@ -1,0 +1,152 @@
+import 'package:flutter/material.dart';
+import 'package:music_barrage_app/common/widgets/background_scaffold.dart';
+import 'package:music_barrage_app/feature/recommend/widgets/horizontal_image_list.dart';
+import 'package:music_barrage_app/feature/recommend/widgets/vertical_list.dart';
+import 'package:music_barrage_app/models/file_info.dart';
+import 'package:music_barrage_app/utils/time_utils.dart';
+
+class RecommendPage extends StatefulWidget {
+  const RecommendPage({super.key});
+
+  @override
+  State<RecommendPage> createState() => _RecommendPageState();
+}
+
+class _RecommendPageState extends State<RecommendPage> {
+  // 创建 FileInfo 列表
+
+  @override
+  Widget build(BuildContext context) {
+    return BackgroundScaffold(
+      body: Padding(
+        padding: const EdgeInsets.only(left: 0, right: 0, top: 30, bottom: 30),
+        child: Center(
+          child: Column(
+            children: [
+              Row(
+                children: [
+                  IconButton(
+                    icon: const Icon(
+                      IconData(0xe630, fontFamily: 'IconFont'), // 使用图标的 Unicode 编码
+                      size: 25.0,
+                      color: Colors.black,
+                    ),
+                    onPressed: () {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(content: Text('侧边栏')),
+                      );
+                    },
+                  ),
+                  const SizedBox(width: 5), // 按钮和输入框之间的间距
+                  Expanded(
+                    flex: 6,
+                    child: Center(
+                      child: TextField(
+                        textAlign: TextAlign.center, // 将文本内容居中
+                        decoration: InputDecoration(
+                          hintText: '搜索内容',
+                          filled: true,
+                          fillColor: Colors.white.withOpacity(0.8),
+                          // 输入框背景颜色
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(10),
+                            borderSide: BorderSide.none,
+                          ),
+                          contentPadding: const EdgeInsets.symmetric(
+                              vertical: 0, horizontal: 10),
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 5), // 按钮和输入框之间的间距
+                  IconButton(
+                    icon: const Icon(
+                      IconData(0xe609, fontFamily: 'IconFont'), // 使用图标的 Unicode 编码
+                      size: 25.0,
+                      color: Colors.black87,
+                    ),
+                    onPressed: () {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(content: Text('听歌识曲')),
+                      );
+                    },
+                  ),
+                ],
+              ),
+              Padding(
+                padding: const EdgeInsets.only(
+                    left: 15, right: 15, top: 0, bottom: 10),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        TimeUtils.getTimeOfDay(),
+                        textAlign: TextAlign.left,
+                        style: const TextStyle(
+                          fontSize: 20.0,
+                        ),
+                      ),
+                    ),
+                    const Expanded(
+                      child: Text(
+                        '开启沉浸模式',
+                        textAlign: TextAlign.right,
+                        style: TextStyle(
+                          fontSize: 14.0,
+                        ),
+                      ),
+                    )
+                  ],
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.only(
+                    left: 15, right: 15, top: 0, bottom: 10),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: HorizontalImageList(
+                        FileInfo().getTestData(),
+                      ),
+                    )
+                  ],
+                ),
+              ),
+              Padding(
+                padding:
+                    EdgeInsets.only(left: 15, right: 15, top: 0, bottom: 10),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: const Text(
+                        '根据你的喜欢推荐歌曲',
+                        textAlign: TextAlign.left,
+                        style: const TextStyle(
+                          fontSize: 14.0,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.only(
+                    left: 15, right: 15, top: 0, bottom: 10),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: VerticalList(
+                        FileInfo().getTestData(),
+                      ),
+                    )
+                  ],
+                ),
+              ),
+              // VerticalList(FileInfo().getTestData())
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
