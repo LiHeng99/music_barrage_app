@@ -1,8 +1,10 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
+import 'package:music_barrage_app/common/widgets/custom_drawer.dart';
 
 class BackgroundScaffold extends StatelessWidget {
   final Widget body;
+
   // final PreferredSizeWidget? appBar;
   final Widget? bottomNavigationBar;
 
@@ -16,6 +18,7 @@ class BackgroundScaffold extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      drawer: const CustomDrawer(),
       // appBar: appBar,
       body: Stack(
         children: [

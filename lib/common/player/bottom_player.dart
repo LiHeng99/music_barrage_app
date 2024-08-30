@@ -1,4 +1,5 @@
 import 'dart:developer';
+import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:music_barrage_app/common/player/full_screen_player.dart';
@@ -8,14 +9,19 @@ import 'package:provider/provider.dart';
 class BottomPlayer extends StatefulWidget {
   //显示隐藏
   final bool? bottomPlayerVisibility;
+
   //放大缩小
   final bool? bottomPlayerScale;
+
   //上一曲
   final VoidCallback? onPrevious;
+
   //播放暂停
   final VoidCallback? onPlay;
+
   //下一曲
   final VoidCallback? onNext;
+
   const BottomPlayer(
       {super.key,
       this.bottomPlayerVisibility,
@@ -72,59 +78,77 @@ class _BottomPlayerState extends State<BottomPlayer> {
           ),
         );
       },
-      child: Container(
-        height: 60,
-        color: Colors.white,
-        //点击事件
-        child: Row(children: [
-          //图片
-          const Padding(
-            padding: EdgeInsets.all(8.0),
-            child: Image(image: AssetImage("assets/images/av.png")),
-          ),
-          //歌曲信息
-          Text(
-            playerState.music.title,
-            style: const TextStyle(fontSize: 12),
-          ),
-          const Expanded(
-            child: Text(""),
-          ),
-
-          //上一曲
-          IconButton(
-            onPressed: () {
-              playerState.previous();
-            },
-            icon: const Icon(Icons.skip_previous),
-          ),
-          IconButton(
-            icon: playerState.isPlaying
-                ? const Icon(
-                    Icons.pause,
-                  )
-                : const Icon(
-                    Icons.play_arrow,
+      child: Padding(
+        padding: const EdgeInsets.only(top: 0, bottom: 0, left: 0, right: 0),
+        child: Expanded(
+          child: Container(
+            height: 50,
+            color: Colors.white,
+            //点击事件
+            child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  // 磨砂玻璃效果
+                  // BackdropFilter(
+                  //   filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
+                  //   child: Container(
+                  //     color: Colors.black.withOpacity(0.1),
+                  //   ),
+                  // ),
+                  //图片
+                  const Padding(
+                    padding: EdgeInsets.all(10.0),
+                    child: ClipOval(
+                      child: Image(
+                        image: AssetImage("assets/images/av.png"),
+                      ),
+                    ),
                   ),
-            onPressed: () {
-              playerState.isPlaying
-                  ? playerState.pause()
-                  : playerState.play().then((value) => {
-                        if (value == 0)
-                          {
-                            log("播放失败"),
-                          }
-                      });
-            },
+                  //歌曲信息
+                  Text(
+                    playerState.music.title,
+                    style: const TextStyle(fontSize: 12),
+                  ),
+                  const Expanded(
+                    child: Text(""),
+                  ),
+
+                  //上一曲
+                  IconButton(
+                    onPressed: () {
+                      playerState.previous();
+                    },
+                    icon: const Icon(Icons.skip_previous),
+                  ),
+                  IconButton(
+                    icon: playerState.isPlaying
+                        ? const Icon(
+                            Icons.pause,
+                          )
+                        : const Icon(
+                            Icons.play_arrow,
+                          ),
+                    onPressed: () {
+                      playerState.isPlaying
+                          ? playerState.pause()
+                          : playerState.play().then((value) => {
+                                if (value == 0)
+                                  {
+                                    log("播放失败"),
+                                  }
+                              });
+                    },
+                  ),
+                  IconButton(
+                    onPressed: () {
+                      //下一曲
+                      playerState.next();
+                    },
+                    icon: const Icon(Icons.skip_next),
+                  ),
+                ]),
           ),
-          IconButton(
-            onPressed: () {
-              //下一曲
-              playerState.next();
-            },
-            icon: const Icon(Icons.skip_next),
-          ),
-        ]),
+        ),
       ),
     );
   }

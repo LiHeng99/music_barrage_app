@@ -128,21 +128,7 @@ class _SearchPageState extends State<SearchPage>
     playerState.musicList = musicList;
     log("musicList:${musicList.length}");
     return BackgroundScaffold(
-      // appBar: AppBar(
-      //   // title: const Text('我的'),
-      // ),
-      //磨砂玻璃
       body: Container(
-        // decoration: const BoxDecoration(
-        //   image: DecorationImage(
-        //     image: AssetImage("assets/images/av.png"),
-        //     fit: BoxFit.cover,
-        //   ),
-        // ),
-        // child: BackdropFilter(
-        //   filter: ImageFilter.blur(sigmaX: 50, sigmaY: 50),
-        //   child: Container(
-            color: Colors.black.withOpacity(0.1),
             child: Padding(
               //上下左右距离
               padding: const EdgeInsets.fromLTRB(10, 30, 10, 10),
@@ -182,7 +168,7 @@ class _SearchPageState extends State<SearchPage>
                   ),
                   //底部播放器
                   Padding(
-                    padding: const EdgeInsets.only(bottom: 60.0),
+                    padding: const EdgeInsets.only(bottom: 40.0),
                     child: SlideTransition(
                       //控制从底部划出的动画
                       position: _animation,

@@ -25,14 +25,6 @@ class GlassBottomNavigationBar extends StatelessWidget {
         items: const <BottomNavigationBarItem>[
           BottomNavigationBarItem(
             icon: Icon(
-              IconData(0xe78c, fontFamily: 'IconFont'), // 使用图标的 Unicode 编码
-              size: 25.0,
-              // color: Colors.black54,
-            ),
-            label: '', // 添加标签
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(
               IconData(0xe604, fontFamily: 'IconFont'), // 使用图标的 Unicode 编码
               size: 22.0,
               // color: Colors.black54,
@@ -41,8 +33,16 @@ class GlassBottomNavigationBar extends StatelessWidget {
           ),
           BottomNavigationBarItem(
             icon: Icon(
+              IconData(0xe699, fontFamily: 'IconFont'), // 使用图标的 Unicode 编码
+              size: 25.0,
+              // color: Colors.black54,
+            ),
+            label: '', // 添加标签
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(
               IconData(0xe78b, fontFamily: 'IconFont'), // 使用图标的 Unicode 编码
-              size: 22.0,
+              size: 23.0,
               // color: Colors.black54,
             ),
             label: '', // 添加标签
