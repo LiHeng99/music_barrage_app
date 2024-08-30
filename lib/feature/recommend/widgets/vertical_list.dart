@@ -41,49 +41,56 @@ class VerticalList extends StatelessWidget {
                 //   ),
                 // ],
               ),
-              child: Row(
-                children: [
-                  ClipRRect(
-                    // borderRadius: BorderRadius.circular(10), // 圆角效果
-                    child: Image.network(
-                      fileInfoList[index].url,
-                      width: 40, // 图片宽度
-                      height: 40, // 图片高度
-                      fit: BoxFit.cover, // 保持图片比例填充
+              child: Container(
+                color: Colors.greenAccent,
+                child: Row(
+                  children: [
+                    ClipRRect(
+                      // borderRadius: BorderRadius.circular(10), // 圆角效果
+                      child: Image.network(
+                        fileInfoList[index].url,
+                        width: 40, // 图片宽度
+                        height: 40, // 图片高度
+                        fit: BoxFit.cover, // 保持图片比例填充
+                      ),
                     ),
-                  ),
-                  const SizedBox(width: 5), // 按钮和输入框之间的间距
-                  Column(
-                    children: [
-                      Text(fileInfoList[index].fileName),
-                      Expanded(
-                        child: Row(
-                          children: [
-                            Align(
-                              alignment: Alignment.centerLeft,
-                              child: Icon(
-                                IconData(0xe60f, fontFamily: 'IconFont'), // 使用图标的 Unicode 编码
-                                size: 20.0,
-                                color: Colors.red,
+                    const SizedBox(width: 5), // 按钮和输入框之间的间距
+                    Column(
+                      children: [
+                        Container(
+                            color: Colors.amber,
+                            child: Text(fileInfoList[index].fileName)),
+                        Container(
+                          color: Colors.blue,
+                          child: const Row(
+                            children: [
+                              Align(
+                                alignment: Alignment.centerLeft,
+                                child: Icon(
+                                  IconData(0xe60f, fontFamily: 'IconFont'), // ❤
+                                  size: 20.0,
+                                  color: Colors.red,
+                                ),
                               ),
-                            ),
-                            Text('用户'),
-                          ],
+                              Text('用户'),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                    Expanded(
+                      child: Align(
+                        alignment: Alignment.centerRight,
+                        child: Icon(
+                          IconData(0xe717, fontFamily: 'IconFont'),
+                          // 使用图标的 Unicode 编码
+                          size: 20.0,
+                          color: Colors.black45,
                         ),
                       ),
-                    ],
-                  ),
-                  Expanded(
-                    child: Align(
-                      alignment: Alignment.centerRight,
-                      child: Icon(
-                        IconData(0xe717, fontFamily: 'IconFont'), // 使用图标的 Unicode 编码
-                        size: 20.0,
-                        color: Colors.black45,
-                      ),
-                    ),
-                  )
-                ],
+                    )
+                  ],
+                ),
               ),
 
               // margin: const EdgeInsets.symmetric(horizontal: 2), // 图片间距
