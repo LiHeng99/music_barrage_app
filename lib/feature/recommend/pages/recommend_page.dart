@@ -22,7 +22,8 @@ class _RecommendPageState extends State<RecommendPage> {
       drawer: const CustomDrawer(),
       body: BackgroundScaffold(
         body: Padding(
-          padding: const EdgeInsets.only(left: 0, right: 0, top: 30, bottom: 30),
+          padding:
+              const EdgeInsets.only(left: 0, right: 0, top: 30, bottom: 30),
           child: Center(
             child: Column(
               children: [
@@ -66,7 +67,8 @@ class _RecommendPageState extends State<RecommendPage> {
                     const SizedBox(width: 5), // 按钮和输入框之间的间距
                     IconButton(
                       icon: const Icon(
-                        IconData(0xe609, fontFamily: 'IconFont'), // 使用图标的 Unicode 编码
+                        IconData(0xe609, fontFamily: 'IconFont'),
+                        // 使用图标的 Unicode 编码
                         size: 25.0,
                         color: Colors.black87,
                       ),
@@ -117,9 +119,9 @@ class _RecommendPageState extends State<RecommendPage> {
                     ],
                   ),
                 ),
-                Padding(
+                const Padding(
                   padding:
-                      const EdgeInsets.only(left: 15, right: 15, top: 0, bottom: 10),
+                      EdgeInsets.only(left: 15, right: 15, top: 0, bottom: 10),
                   child: Row(
                     children: [
                       Expanded(

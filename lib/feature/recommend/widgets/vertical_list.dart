@@ -5,7 +5,8 @@ class VerticalList extends StatelessWidget {
   final List<FileInfo> fileInfoList;
 
   // 使用位置参数
-  const VerticalList(this.fileInfoList, {Key? key}) : super(key: key);
+  const VerticalList(this.fileInfoList, {super.key});
+  // const VerticalList(this.fileInfoList, {Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -29,7 +30,7 @@ class VerticalList extends StatelessWidget {
               // margin: EdgeInsets.symmetric(vertical: 5.0, horizontal: 10.0),
               // padding: EdgeInsets.all(10.0),
               // 内边距
-              decoration: BoxDecoration(
+              decoration: const BoxDecoration(
                 color: Colors.white, // 背景颜色
                 borderRadius: BorderRadius.zero, // 设置为零以创建矩形卡片
                 // boxShadow: [
@@ -41,8 +42,9 @@ class VerticalList extends StatelessWidget {
                 //   ),
                 // ],
               ),
-              child: Container(
-                color: Colors.greenAccent,
+              child: Padding(
+                padding: const EdgeInsets.only(
+                    left: 5, right: 0, top: 5, bottom: 5),
                 child: Row(
                   children: [
                     ClipRRect(
@@ -54,31 +56,42 @@ class VerticalList extends StatelessWidget {
                         fit: BoxFit.cover, // 保持图片比例填充
                       ),
                     ),
-                    const SizedBox(width: 5), // 按钮和输入框之间的间距
-                    Column(
-                      children: [
-                        Container(
-                            color: Colors.amber,
-                            child: Text(fileInfoList[index].fileName)),
-                        Container(
-                          color: Colors.blue,
-                          child: const Row(
-                            children: [
-                              Align(
-                                alignment: Alignment.centerLeft,
-                                child: Icon(
-                                  IconData(0xe60f, fontFamily: 'IconFont'), // ❤
-                                  size: 20.0,
-                                  color: Colors.red,
-                                ),
-                              ),
-                              Text('用户'),
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
+                    const SizedBox(width: 5),
                     Expanded(
+                      child: Column(
+                        children: [
+                          Padding(
+                            padding: const EdgeInsets.only(
+                                right: 0, left: 5, top: 0, bottom: 0),
+                            child: Align(
+                              alignment: Alignment.centerLeft,
+                              child: Text(fileInfoList[index].fileName),
+                            ),
+                          ),
+                          const Padding(
+                            padding: EdgeInsets.only(
+                                right: 0, left: 2.5, top: 0, bottom: 0),
+                            child: Align(
+                              alignment: Alignment.centerLeft,
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Icon(
+                                    IconData(0xe60f,
+                                        fontFamily: 'IconFont'),
+                                    // ❤
+                                    size: 20.0,
+                                    color: Colors.red,
+                                  ),
+                                  Text('用户'),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const Expanded(
                       child: Align(
                         alignment: Alignment.centerRight,
                         child: Icon(
