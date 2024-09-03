@@ -21,7 +21,7 @@ dependencies:
   sizer: ^2.0.15
   flutter_screenutil: ^5.0.0+1
   # 组件通讯
-  provider: ^5.0.0
+  provider: ^6.0.0  # 确保版本为最新
   # 本地数据存储 sqllite
   sqflite: ^2.0.0+3
   # 网络请求

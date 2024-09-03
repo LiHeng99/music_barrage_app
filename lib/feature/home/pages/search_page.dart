@@ -98,6 +98,7 @@ class _SearchPageState extends State<SearchPage>
   }
 
   late AnimationController _controller;
+
   // late Animation<double> _rotationAnimation;
   // late AnimationController _controller;
   late Animation<Offset> _animation;
@@ -127,67 +128,66 @@ class _SearchPageState extends State<SearchPage>
     playerState.musicList = [];
     playerState.musicList = musicList;
     log("musicList:${musicList.length}");
-    return BackgroundScaffold(
-      body: Container(
-            child: Padding(
-              //上下左右距离
-              padding: const EdgeInsets.fromLTRB(10, 30, 10, 10),
-              child: Column(
-                // mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  SearchAppBarWidget(
-                    onPressed: () {
-                      showAlertDialog(context);
-                      setState(() {
-                        playerState.musicList = musicList;
-                      });
+    // return BackgroundScaffold(
+    return Container(
+      child: Padding(
+        //上下左右距离
+        padding: const EdgeInsets.fromLTRB(10, 30, 10, 10),
+        child: Column(
+          // mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            SearchAppBarWidget(
+              onPressed: () {
+                showAlertDialog(context);
+                setState(() {
+                  playerState.musicList = musicList;
+                });
+              },
+            ),
+            Expanded(
+              child: ListView.builder(
+                itemCount: playerState.musicList.length,
+                itemBuilder: (context, index) {
+                  return MusicInfoCard(
+                    music: playerState.musicList[index],
+                    delete: () {
+                      //删除的是当前播放曲目 后 切换到下一曲
+                      //否则无变化
+                      log("删除 ${playerState.isPlaying}");
+                      if (playerState.isPlaying) {
+                        if (playerState.music.title ==
+                            playerState.musicList[index].title) {
+                          playerState.next();
+                        }
+                      }
+                      deleteMusic(musicList[index]);
                     },
-                  ),
-                  Expanded(
-                    child: ListView.builder(
-                      itemCount: playerState.musicList.length,
-                      itemBuilder: (context, index) {
-                        return MusicInfoCard(
-                          music: playerState.musicList[index],
-                          delete: () {
-                            //删除的是当前播放曲目 后 切换到下一曲
-                            //否则无变化
-                            log("删除 ${playerState.isPlaying}");
-                            if (playerState.isPlaying) {
-                              if (playerState.music.title ==
-                                  playerState.musicList[index].title) {
-                                playerState.next();
-                              }
-                            }
-                            deleteMusic(musicList[index]);
-                          },
-                          // music: musicList[index],
-                        );
-                      },
-                    ),
-                  ),
-                  //底部播放器
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 40.0),
-                    child: SlideTransition(
-                      //控制从底部划出的动画
-                      position: _animation,
-                      child: Offstage(
-                        offstage: playerState.music.audioUrl == '', //,
-                        child: const BottomPlayer(),
-                      ),
-                    ),
-                  ),
-                ],
+                    // music: musicList[index],
+                  );
+                },
               ),
             ),
-          ),
-        // ),
-      // ),
+            //底部播放器
+            Padding(
+              padding: const EdgeInsets.only(bottom: 40.0),
+              child: SlideTransition(
+                //控制从底部划出的动画
+                position: _animation,
+                child: Offstage(
+                  offstage: playerState.music.audioUrl == '', //,
+                  child: const BottomPlayer(),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
     );
+    // ),
+    // ),
   }
 }
-  // position: _animation.drive(Tween<Offset>(
-  //   begin: const Offset(0.0, 1.0),  // 控制从底部划出的起始位置
-  //   end: const Offset(0.0, 0.0),  // 控制从底部划出的结束位置
-  // )),
+// position: _animation.drive(Tween<Offset>(
+//   begin: const Offset(0.0, 1.0),  // 控制从底部划出的起始位置
+//   end: const Offset(0.0, 0.0),  // 控制从底部划出的结束位置
+// )),

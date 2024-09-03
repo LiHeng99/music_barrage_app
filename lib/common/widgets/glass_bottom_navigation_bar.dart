@@ -1,5 +1,8 @@
-import 'dart:ui';
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
+import 'package:music_barrage_app/common/widgets/glass_bottom_navigation_notifier.dart';
+import 'package:provider/provider.dart';
 
 class GlassBottomNavigationBar extends StatelessWidget {
   final int currentIndex;
@@ -13,52 +16,58 @@ class GlassBottomNavigationBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Theme(
-      data: ThemeData(
-        bottomNavigationBarTheme: BottomNavigationBarThemeData(
-          // 设置较小的高度
-          elevation: 0, // 去掉阴影
-          backgroundColor: Colors.white, // 背景透明
-        ),
-      ),
-      child: BottomNavigationBar(
-        items: const <BottomNavigationBarItem>[
-          BottomNavigationBarItem(
-            icon: Icon(
-              IconData(0xe604, fontFamily: 'IconFont'), // 使用图标的 Unicode 编码
-              size: 22.0,
-              // color: Colors.black54,
+    return Consumer<GlassBottomNavigationNotifier>(
+      builder: (context, glassBottomNavigationNotifier, child) {
+        // glassBottomNavigationNotifier.closeBottom();
+        log("isShow: ${glassBottomNavigationNotifier.isShow}");
+        if (glassBottomNavigationNotifier.isShow) {
+          return Theme(
+            data: ThemeData(
+              bottomNavigationBarTheme: const BottomNavigationBarThemeData(
+                elevation: 0,
+                backgroundColor: Colors.white,
+              ),
             ),
-            label: '', // 添加标签
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(
-              IconData(0xe699, fontFamily: 'IconFont'), // 使用图标的 Unicode 编码
-              size: 25.0,
-              // color: Colors.black54,
+            child: BottomNavigationBar(
+              items: const <BottomNavigationBarItem>[
+                BottomNavigationBarItem(
+                  icon: Icon(
+                    IconData(0xe604, fontFamily: 'IconFont'),
+                    size: 22.0,
+                  ),
+                  label: '',
+                ),
+                BottomNavigationBarItem(
+                  icon: Icon(
+                    IconData(0xe699, fontFamily: 'IconFont'),
+                    size: 25.0,
+                  ),
+                  label: '',
+                ),
+                BottomNavigationBarItem(
+                  icon: Icon(
+                    IconData(0xe78b, fontFamily: 'IconFont'),
+                    size: 23.0,
+                  ),
+                  label: '',
+                ),
+              ],
+              currentIndex: currentIndex,
+              selectedItemColor: Colors.red,
+              unselectedItemColor: Colors.black54,
+              showSelectedLabels: false,
+              showUnselectedLabels: false,
+              iconSize: 24.0,
+              type: BottomNavigationBarType.fixed,
+              elevation: 0,
+              enableFeedback: false,
+              onTap: onTap,
             ),
-            label: '', // 添加标签
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(
-              IconData(0xe78b, fontFamily: 'IconFont'), // 使用图标的 Unicode 编码
-              size: 23.0,
-              // color: Colors.black54,
-            ),
-            label: '', // 添加标签
-          ),
-        ],
-        currentIndex: currentIndex,
-        selectedItemColor: Colors.red,
-        unselectedItemColor: Colors.black54,
-        showSelectedLabels: false,
-        showUnselectedLabels: false,
-        iconSize: 24.0, // 自定义图标大小
-        type: BottomNavigationBarType.fixed, // 禁用动画效果
-        elevation: 0,
-        enableFeedback: false,
-        onTap: onTap,
-      ),
+          );
+        } else {
+          return const SizedBox.shrink(); // 返回空组件，不显示任何内容
+        }
+      },
     );
   }
 }

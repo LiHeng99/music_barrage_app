@@ -11,7 +11,7 @@ class VerticalList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 400, // 指定 ListView 的高度
+      height: 300, // 指定 ListView 的高度
       child: ListView.builder(
         scrollDirection: Axis.vertical, // 横向滚动
         itemCount: fileInfoList.length,

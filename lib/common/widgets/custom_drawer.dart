@@ -1,30 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:music_barrage_app/common/utils/coloors.dart';
+import 'package:music_barrage_app/common/widgets/glass_bottom_navigation_notifier.dart';
+import 'package:provider/provider.dart';
 
 class CustomDrawer extends StatelessWidget {
   const CustomDrawer({super.key});
 
+
   @override
   Widget build(BuildContext context) {
-    return ClipRRect(
-      borderRadius: BorderRadius.zero, // 直角边框
-      child: Drawer(
-        backgroundColor: Coloors.white,
+    return Drawer(
+        backgroundColor: Coloors.black,
         child: ListView(
-          // padding: EdgeInsets.zero,
           children: <Widget>[
-            // DrawerHeader(
-            //   decoration: BoxDecoration(
-            //     color: Colors.blue,
-            //   ),
-            //   child: Text(
-            //     'Menu',
-            //     style: TextStyle(
-            //       color: Colors.white,
-            //       fontSize: 24,
-            //     ),
-            //   ),
-            // ),
             ListTile(
               leading: ClipRRect(
                 borderRadius: BorderRadius.zero, // 直角边框
@@ -34,7 +22,6 @@ class CustomDrawer extends StatelessWidget {
                     width: 30, // 图片宽度
                     height: 30, // 图片高度
                     fit: BoxFit.cover, // 保持图片比例填充
-                  
                   ),
                 ),
               ),
@@ -59,7 +46,7 @@ class CustomDrawer extends StatelessWidget {
             ),
           ],
         ),
-      ),
+
     );
   }
 }

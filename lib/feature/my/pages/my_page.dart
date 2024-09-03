@@ -11,8 +11,8 @@ class MyPage extends StatefulWidget {
 class _MyPageState extends State<MyPage> {
   @override
   Widget build(BuildContext context) {
-    return BackgroundScaffold(
-      body: Center(
+    // return BackgroundScaffold(
+    return Center(
         child: ElevatedButton(
           onPressed: () {
             Navigator.push(
@@ -22,7 +22,7 @@ class _MyPageState extends State<MyPage> {
           },
           child: const Text('去详情页'),
         ),
-      ),
-    );
+      );
+    // );
   }
 }
