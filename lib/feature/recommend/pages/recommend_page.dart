@@ -2,7 +2,6 @@ import 'dart:developer';
 
 import 'package:flutter/material.dart';
 import 'package:music_barrage_app/common/utils/coloors.dart';
-import 'package:music_barrage_app/common/widgets/background_scaffold.dart';
 import 'package:music_barrage_app/common/widgets/custom_drawer.dart';
 import 'package:music_barrage_app/common/widgets/glass_bottom_navigation_bar.dart';
 import 'package:music_barrage_app/common/widgets/glass_bottom_navigation_notifier.dart';
@@ -22,17 +21,11 @@ class RecommendPage extends StatefulWidget {
 class _RecommendPageState extends State<RecommendPage> {
   @override
   Widget build(BuildContext context) {
-    final glassBottomNavigationNotifier =
-        Provider.of<GlassBottomNavigationNotifier>(context);
-    // glassBottomNavigationNotifier.openBottom();
-    // log("RecommendPage 打印isShow", error: glassBottomNavigationNotifier.isShow);
-    return Scaffold(
-      backgroundColor: Coloors.white,
-      drawer: const CustomDrawer(),
-      // body: BackgroundScaffold(
-      body: Padding(
-        padding: const EdgeInsets.only(left: 0, right: 0, top: 30, bottom: 30),
-        child: Center(
+    // drawer: const CustomDrawer(),
+    return Padding(
+      padding: const EdgeInsets.only(left: 0, right: 0, top: 30, bottom: 30),
+      child: Center(
+        child: Expanded(
           child: Column(
             children: [
               Row(
@@ -46,6 +39,7 @@ class _RecommendPageState extends State<RecommendPage> {
                           color: Colors.black,
                         ),
                         onPressed: () {
+                          log("打开抽屉");
                           Scaffold.of(context).openDrawer(); // 确保在正确的上下文中调用
                         },
                       );
@@ -128,8 +122,7 @@ class _RecommendPageState extends State<RecommendPage> {
                 ),
               ),
               const Padding(
-                padding:
-                    EdgeInsets.only(left: 15, right: 15, top: 0, bottom: 10),
+                padding: EdgeInsets.only(left: 15, right: 15, top: 0, bottom: 10),
                 child: Row(
                   children: [
                     Expanded(
@@ -157,23 +150,23 @@ class _RecommendPageState extends State<RecommendPage> {
                   ],
                 ),
               ),
-              Row(
-                children: [
-                  ElevatedButton(
-                    onPressed: () {
-                      glassBottomNavigationNotifier.closeBottom();
-                    },
-                    child: Text('Close'),
-                  ),
-                  ElevatedButton(
-                    onPressed: () {
-                      glassBottomNavigationNotifier.openBottom();
-                    },
-                    child: Text('Show'),
-                  ),
-                ],
-              ),
-
+              // Row(
+              //   children: [
+              //     ElevatedButton(
+              //       onPressed: () {
+              //         GlassBottomNavigationBar
+              //       },
+              //       child: Text('Close'),
+              //     ),
+              //     ElevatedButton(
+              //       onPressed: () {
+              //         glassBottomNavigationNotifier.openBottom();
+              //       },
+              //       child: Text('Show'),
+              //     ),
+              //   ],
+              // ),
+          
               // VerticalList(FileInfo().getTestData())
               // Button to toggle the visibility of BottomNavigationBar
               // ElevatedButton(

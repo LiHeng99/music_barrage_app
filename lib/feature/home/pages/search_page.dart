@@ -7,7 +7,11 @@ import 'package:music_barrage_app/common/model/music/music.dart';
 import 'package:music_barrage_app/common/music_utils/utils/audio_icker_util.dart';
 import 'package:music_barrage_app/common/player/bottom_player.dart';
 import 'package:music_barrage_app/common/player/player_state.dart';
+import 'package:music_barrage_app/common/utils/coloors.dart';
 import 'package:music_barrage_app/common/widgets/background_scaffold.dart';
+import 'package:music_barrage_app/common/widgets/custom_drawer.dart';
+import 'package:music_barrage_app/common/widgets/glass_bottom_navigation_bar.dart';
+import 'package:music_barrage_app/common/widgets/glass_bottom_navigation_notifier.dart';
 import 'package:music_barrage_app/feature/home/widgets/music_info_card.dart';
 import 'package:music_barrage_app/feature/home/widgets/search_app_bar_widget.dart';
 import 'package:provider/provider.dart';
@@ -25,6 +29,7 @@ List<Music> musicList = [];
 
 class _SearchPageState extends State<SearchPage>
     with SingleTickerProviderStateMixin {
+
   //弹窗方法封装
   void showAlertDialog(BuildContext context) {
     var pickAudioFile = AudioPickerUtil.pickAudioFile();
@@ -128,58 +133,61 @@ class _SearchPageState extends State<SearchPage>
     playerState.musicList = [];
     playerState.musicList = musicList;
     log("musicList:${musicList.length}");
-    // return BackgroundScaffold(
-    return Container(
-      child: Padding(
-        //上下左右距离
-        padding: const EdgeInsets.fromLTRB(10, 30, 10, 10),
-        child: Column(
-          // mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            SearchAppBarWidget(
-              onPressed: () {
-                showAlertDialog(context);
-                setState(() {
-                  playerState.musicList = musicList;
-                });
-              },
-            ),
-            Expanded(
-              child: ListView.builder(
-                itemCount: playerState.musicList.length,
-                itemBuilder: (context, index) {
-                  return MusicInfoCard(
-                    music: playerState.musicList[index],
-                    delete: () {
-                      //删除的是当前播放曲目 后 切换到下一曲
-                      //否则无变化
-                      log("删除 ${playerState.isPlaying}");
-                      if (playerState.isPlaying) {
-                        if (playerState.music.title ==
-                            playerState.musicList[index].title) {
-                          playerState.next();
-                        }
-                      }
-                      deleteMusic(musicList[index]);
-                    },
-                    // music: musicList[index],
-                  );
+    return Scaffold(
+      backgroundColor: Coloors.white,
+      drawer: const CustomDrawer(),
+      body: Container(
+        child: Padding(
+          //上下左右距离
+          padding: const EdgeInsets.fromLTRB(10, 30, 10, 10),
+          child: Column(
+            // mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              SearchAppBarWidget(
+                onPressed: () {
+                  showAlertDialog(context);
+                  setState(() {
+                    playerState.musicList = musicList;
+                  });
                 },
               ),
-            ),
-            //底部播放器
-            Padding(
-              padding: const EdgeInsets.only(bottom: 40.0),
-              child: SlideTransition(
-                //控制从底部划出的动画
-                position: _animation,
-                child: Offstage(
-                  offstage: playerState.music.audioUrl == '', //,
-                  child: const BottomPlayer(),
+              Expanded(
+                child: ListView.builder(
+                  itemCount: playerState.musicList.length,
+                  itemBuilder: (context, index) {
+                    return MusicInfoCard(
+                      music: playerState.musicList[index],
+                      delete: () {
+                        //删除的是当前播放曲目 后 切换到下一曲
+                        //否则无变化
+                        log("删除 ${playerState.isPlaying}");
+                        if (playerState.isPlaying) {
+                          if (playerState.music.title ==
+                              playerState.musicList[index].title) {
+                            playerState.next();
+                          }
+                        }
+                        deleteMusic(musicList[index]);
+                      },
+                      // music: musicList[index],
+                    );
+                  },
                 ),
               ),
-            ),
-          ],
+              //底部播放器
+              Padding(
+                padding: const EdgeInsets.only(bottom: 40.0),
+                child: SlideTransition(
+                  //控制从底部划出的动画
+                  position: _animation,
+                  child: Offstage(
+                    offstage: playerState.music.audioUrl == '', //,
+                    child: const BottomPlayer(),
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:music_barrage_app/common/player/player_state.dart';
+import 'package:music_barrage_app/common/widgets/custom_drawer.dart';
+import 'package:music_barrage_app/common/widgets/custom_page.dart';
 import 'package:music_barrage_app/common/widgets/glass_bottom_navigation_bar.dart';
 import 'package:music_barrage_app/common/widgets/glass_bottom_navigation_notifier.dart';
 import 'package:music_barrage_app/feature/home/pages/search_page.dart';
@@ -30,22 +32,14 @@ class MusicBarrageApp extends StatefulWidget {
 }
 
 class _MusicBarrageAppState extends State<MusicBarrageApp> {
-  int _selectedIndex = 0;
-
   // 底部导航栏选项对应的页面列表
   static const List<Widget> _pages = <Widget>[
-    // SplashScreen(),
+    SplashScreen(),
     RecommendPage(),
     SearchPage(),
     MyPage(),
     // 添加更多页面
   ];
-
-  void _onItemTapped(int index) {
-    setState(() {
-      _selectedIndex = index;
-    });
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -61,25 +55,16 @@ class _MusicBarrageAppState extends State<MusicBarrageApp> {
       minTextAdapt: true,
       splitScreenMode: true,
       builder: (context, child) {
-        return MaterialApp(
+        return const MaterialApp(
           debugShowCheckedModeBanner: false,
           title: "Music Barrage App",
           themeMode: ThemeMode.system,
-          home: Scaffold(
-            body: Stack(children: <Widget>[
-              Positioned.fill(
-                child: _pages[_selectedIndex], // 当前页面
-              ),
-              Positioned(
-                bottom: 0,
-                left: 0,
-                right: 0,
-                child: GlassBottomNavigationBar(
-                  currentIndex: _selectedIndex,
-                  onTap: _onItemTapped,
-                ),
-              )
-            ]),
+          home: SplashScreen(
+            // body: CustomPage(),
+            // GlassBottomNavigationBar(
+            //   currentIndex: 0,
+            //   onTap: (int index) {},
+            // ),
           ),
         );
       },

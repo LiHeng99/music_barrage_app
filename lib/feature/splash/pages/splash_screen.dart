@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:music_barrage_app/common/widgets/glass_bottom_navigation_notifier.dart';
+import 'package:music_barrage_app/common/widgets/custom_page.dart';
 import 'package:music_barrage_app/feature/recommend/pages/recommend_page.dart';
-import 'package:provider/provider.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -11,25 +10,15 @@ class SplashScreen extends StatefulWidget {
 }
 
 class _SplashScreen extends State<SplashScreen> {
-  // @override
-  // void initState() {
-  //   super.initState();
-  //   // 模拟加载过程，3秒后跳转到主页面
-  //   Future.delayed(const Duration(seconds: 2), () {
-  //     Navigator.pushReplacement(
-  //       context,
-  //       MaterialPageRoute(builder: (context) => const RecommendPage()),
-  //     );
-  //   });
-  // }
-
   @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    // 将状态更新逻辑放在这里，但注意不要直接触发 notifyListeners()
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      final glassBottomNavigationNotifier = Provider.of<GlassBottomNavigationNotifier>(context, listen: false);
-      // glassBottomNavigationNotifier.closeBottom(); // 确保状态更新发生在构建之后
+  void initState() {
+    super.initState();
+    // 模拟加载过程，3秒后跳转到主页面
+    Future.delayed(const Duration(seconds: 3), () {
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(builder: (context) => const CustomPage()),
+      );
     });
   }
 
@@ -45,7 +34,6 @@ class _SplashScreen extends State<SplashScreen> {
     );
   }
 }
-
 
 // Scaffold
 // (
