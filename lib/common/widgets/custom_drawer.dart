@@ -6,8 +6,9 @@ class CustomDrawer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+
     return Drawer(
-      backgroundColor: Coloors.white,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       child: ListView(
         children: <Widget>[
           ListTile(

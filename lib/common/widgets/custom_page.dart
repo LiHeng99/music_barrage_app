@@ -7,6 +7,7 @@ import 'package:music_barrage_app/common/widgets/glass_bottom_navigation_bar.dar
 import 'package:music_barrage_app/feature/home/pages/search_page.dart';
 import 'package:music_barrage_app/feature/my/pages/my_page.dart';
 import 'package:music_barrage_app/feature/recommend/pages/recommend_page.dart';
+import 'package:music_barrage_app/feature/recommend/widgets/recommend_app_bar_widget.dart';
 
 class CustomPage extends StatefulWidget {
   const CustomPage({super.key});
@@ -38,12 +39,29 @@ class _CustomPageState extends State<CustomPage> {
 
   @override
   Widget build(context) {
+    // 获取当前主题的背景颜色
+    final backgroundColor = Theme.of(context).scaffoldBackgroundColor;
     return Scaffold(
-      backgroundColor: Coloors.white,
+      backgroundColor: backgroundColor,
+      // backgroundColor: Coloors.white,
       drawer: const CustomDrawer(),
-      body: list[_selectedIndex],
+      body: Container(
+        padding: EdgeInsets.zero, // 将 body 的 padding 设为 0
+        child: list[_selectedIndex],
+      ),
+      appBar: AppBar(
+        automaticallyImplyLeading: false,
+        backgroundColor: backgroundColor,
+        // title: const Text('小娄宝贝'),
+        // toolbarHeight: 100,
+        // titleSpacing: 0, // 去掉左右的间距
+        title: const RecommendAppBarWidget(),
+      ),
+      // 使用 RecommendAppBarWidget 作为 AppBar,
       bottomNavigationBar: GlassBottomNavigationBar(
-          currentIndex: _selectedIndex, onTap: _onItemTapped),
+        currentIndex: _selectedIndex,
+        onTap: _onItemTapped,
+      ),
     );
   }
 }

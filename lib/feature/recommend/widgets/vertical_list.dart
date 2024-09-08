@@ -6,6 +6,7 @@ class VerticalList extends StatelessWidget {
 
   // 使用位置参数
   const VerticalList(this.fileInfoList, {super.key});
+
   // const VerticalList(this.fileInfoList, {Key? key}) : super(key: key);
 
   @override
@@ -31,7 +32,7 @@ class VerticalList extends StatelessWidget {
               // padding: EdgeInsets.all(10.0),
               // 内边距
               decoration: const BoxDecoration(
-                color: Colors.white, // 背景颜色
+                // color: Colors.white, // 背景颜色
                 borderRadius: BorderRadius.zero, // 设置为零以创建矩形卡片
                 // boxShadow: [
                 //   BoxShadow(
@@ -43,8 +44,8 @@ class VerticalList extends StatelessWidget {
                 // ],
               ),
               child: Padding(
-                padding: const EdgeInsets.only(
-                    left: 5, right: 0, top: 5, bottom: 5),
+                padding:
+                    const EdgeInsets.only(left: 5, right: 0, top: 5, bottom: 5),
                 child: Row(
                   children: [
                     ClipRRect(
@@ -65,25 +66,40 @@ class VerticalList extends StatelessWidget {
                                 right: 0, left: 5, top: 0, bottom: 0),
                             child: Align(
                               alignment: Alignment.centerLeft,
-                              child: Text(fileInfoList[index].fileName),
+                              child: Text(
+                                fileInfoList[index].fileName,
+                                style: TextStyle(
+                                  color: Theme.of(context)
+                                      .textTheme
+                                      .titleSmall
+                                      ?.color,
+                                ),
+                              ),
                             ),
                           ),
-                          const Padding(
-                            padding: EdgeInsets.only(
+                          Padding(
+                            padding: const EdgeInsets.only(
                                 right: 0, left: 2.5, top: 0, bottom: 0),
                             child: Align(
                               alignment: Alignment.centerLeft,
                               child: Row(
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
-                                  Icon(
-                                    IconData(0xe60f,
-                                        fontFamily: 'IconFont'),
+                                  const Icon(
+                                    IconData(0xe60f, fontFamily: 'IconFont'),
                                     // ❤
                                     size: 20.0,
                                     color: Colors.red,
                                   ),
-                                  Text('用户'),
+                                  Text(
+                                    '用户',
+                                    style: TextStyle(
+                                      color: Theme.of(context)
+                                          .textTheme
+                                          .titleSmall
+                                          ?.color,
+                                    ),
+                                  ),
                                 ],
                               ),
                             ),
@@ -91,14 +107,14 @@ class VerticalList extends StatelessWidget {
                         ],
                       ),
                     ),
-                    const Expanded(
+                    Expanded(
                       child: Align(
                         alignment: Alignment.centerRight,
                         child: Icon(
-                          IconData(0xe717, fontFamily: 'IconFont'),
+                          const IconData(0xe717, fontFamily: 'IconFont'),
                           // 使用图标的 Unicode 编码
                           size: 20.0,
-                          color: Colors.black45,
+                          color: Theme.of(context).iconTheme.color,
                         ),
                       ),
                     )

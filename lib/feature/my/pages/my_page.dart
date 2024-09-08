@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:music_barrage_app/common/widgets/background_scaffold.dart';
 
 class MyPage extends StatefulWidget {
   const MyPage({super.key});

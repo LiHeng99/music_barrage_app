@@ -8,7 +8,6 @@ import 'package:music_barrage_app/common/music_utils/utils/audio_icker_util.dart
 import 'package:music_barrage_app/common/player/bottom_player.dart';
 import 'package:music_barrage_app/common/player/player_state.dart';
 import 'package:music_barrage_app/common/utils/coloors.dart';
-import 'package:music_barrage_app/common/widgets/background_scaffold.dart';
 import 'package:music_barrage_app/common/widgets/custom_drawer.dart';
 import 'package:music_barrage_app/common/widgets/glass_bottom_navigation_bar.dart';
 import 'package:music_barrage_app/common/widgets/glass_bottom_navigation_notifier.dart';

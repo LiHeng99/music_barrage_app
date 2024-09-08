@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:music_barrage_app/common/player/player_state.dart';
+import 'package:music_barrage_app/common/theme/dark_theme.dart';
+import 'package:music_barrage_app/common/theme/light_theme.dart';
+import 'package:music_barrage_app/common/widgets/custom_page.dart';
 import 'package:music_barrage_app/common/widgets/glass_bottom_navigation_notifier.dart';
 import 'package:music_barrage_app/feature/recommend/pages/recommend_page.dart';
 import 'package:music_barrage_app/feature/recommend/widgets/recommend_app_bar_widget.dart';
@@ -28,8 +31,12 @@ class MusicBarrageApp extends StatefulWidget {
 }
 
 class _MusicBarrageAppState extends State<MusicBarrageApp> {
+
   @override
   Widget build(BuildContext context) {
+    final brightness = MediaQuery.of(context).platformBrightness;
+    final ThemeData themeData = brightness == Brightness.dark ? darkTheme() : lightTheme();
+
     SystemChrome.setEnabledSystemUIMode(
       SystemUiMode.edgeToEdge,
     );
@@ -42,11 +49,12 @@ class _MusicBarrageAppState extends State<MusicBarrageApp> {
       minTextAdapt: true,
       splitScreenMode: true,
       builder: (context, child) {
-        return const MaterialApp(
+        return MaterialApp(
           debugShowCheckedModeBanner: false,
           title: "Music Barrage App",
+          theme: themeData,
           themeMode: ThemeMode.system,
-          home: RecommendPage(),
+          home: const CustomPage(),
           // home: SplashScreen(),
         );
       },

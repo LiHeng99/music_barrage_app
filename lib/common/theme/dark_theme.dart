@@ -7,11 +7,12 @@ ThemeData darkTheme() {
   final ThemeData base = ThemeData.dark();
   return base.copyWith(
     // backgroundColor: Coloors.backgroudDark,
-    scaffoldBackgroundColor: Coloors.backgroudDark,
+    scaffoldBackgroundColor: Coloors.black,
+    // scaffoldBackgroundColor: Coloors.backgroudDark,
     extensions: [
       CustomThemeExtension.darkMdoe,
     ],
-    appBarTheme: AppBarTheme(
+    appBarTheme: const AppBarTheme(
       systemOverlayStyle: SystemUiOverlayStyle(
           statusBarColor: Colors.transparent,
           statusBarIconBrightness: Brightness.light),
@@ -33,6 +34,17 @@ ThemeData darkTheme() {
           top: Radius.circular(20),
         ),
       ),
+    ),
+    iconTheme: const IconThemeData(
+      color: Coloors.white, // 设置图标颜色
+    ),
+    textTheme: TextTheme(
+      titleSmall: TextStyle(color: Coloors.white), // 主文本颜色
+      // bodyText1: TextStyle(color: Coloors.white), // 主文本颜色
+      // bodyText2: TextStyle(color: Coloors.grey),  // 辅助文本颜色
+      // headline1: TextStyle(color: Coloors.white), // 标题1颜色
+      // headline2: TextStyle(color: Coloors.white), // 标题2颜色
+      // 根据需要继续定义其他文本样式
     ),
   );
 }

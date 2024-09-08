@@ -1,6 +1,7 @@
 import 'dart:developer';
 
 import 'package:flutter/material.dart';
+import 'package:music_barrage_app/common/utils/coloors.dart';
 import 'package:music_barrage_app/common/widgets/glass_bottom_navigation_notifier.dart';
 import 'package:music_barrage_app/feature/home/pages/search_page.dart';
 import 'package:music_barrage_app/feature/my/pages/my_page.dart';
@@ -10,14 +11,16 @@ import 'package:provider/provider.dart';
 class GlassBottomNavigationBar extends StatefulWidget {
   final int currentIndex;
   final ValueChanged<int> onTap;
-  const GlassBottomNavigationBar({super.key, required this.currentIndex, required this.onTap});
+
+  const GlassBottomNavigationBar(
+      {super.key, required this.currentIndex, required this.onTap});
+
   @override
   _GlassBottomNavigationBarState createState() =>
       _GlassBottomNavigationBarState();
 }
 
 class _GlassBottomNavigationBarState extends State<GlassBottomNavigationBar> {
-
   List<Widget> list = [];
 
   @override
@@ -35,15 +38,17 @@ class _GlassBottomNavigationBarState extends State<GlassBottomNavigationBar> {
   Widget build(BuildContext context) {
     return Consumer<GlassBottomNavigationNotifier>(
       builder: (context, glassBottomNavigationNotifier, child) {
-        // glassBottomNavigationNotifier.closeBottom();
         return Theme(
           data: ThemeData(
-            bottomNavigationBarTheme: const BottomNavigationBarThemeData(
+            splashColor: Colors.transparent, // 去掉点击时的水波纹效果
+            highlightColor: Colors.transparent, // 去掉点击时的高亮效果
+            bottomNavigationBarTheme: BottomNavigationBarThemeData(
               elevation: 0,
-              backgroundColor: Colors.white,
+              backgroundColor: Theme.of(context).scaffoldBackgroundColor,
             ),
           ),
           child: BottomNavigationBar(
+            backgroundColor: Theme.of(context).scaffoldBackgroundColor,
             items: const <BottomNavigationBarItem>[
               BottomNavigationBarItem(
                 icon: Icon(
@@ -69,14 +74,18 @@ class _GlassBottomNavigationBarState extends State<GlassBottomNavigationBar> {
             ],
             currentIndex: widget.currentIndex,
             selectedItemColor: Colors.red,
-            unselectedItemColor: Colors.black54,
+            unselectedItemColor: Theme.of(context).iconTheme.color,
             showSelectedLabels: false,
             showUnselectedLabels: false,
             iconSize: 24.0,
             type: BottomNavigationBarType.fixed,
             elevation: 0,
             enableFeedback: false,
+            // 取消点击反馈
             onTap: widget.onTap,
+            // splashColor: Colors.transparent,
+            // 去掉点击时的水波纹效果
+            // highlightColor: Colors.transparent, // 去掉点击时的高亮效果
           ),
         );
       },
