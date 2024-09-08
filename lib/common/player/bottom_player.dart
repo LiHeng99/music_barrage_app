@@ -83,7 +83,8 @@ class _BottomPlayerState extends State<BottomPlayer> {
         child: Expanded(
           child: Container(
             height: 50,
-            color: Colors.white,
+            color: Colors.white.withOpacity(0.1), // 半透明黑色背景，透明度为 50%
+            // color: Colors.white,
             //点击事件
             child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,

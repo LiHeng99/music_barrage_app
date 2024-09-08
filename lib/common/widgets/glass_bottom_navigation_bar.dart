@@ -24,7 +24,6 @@ class _GlassBottomNavigationBarState extends State<GlassBottomNavigationBar> {
   void initState() {
     list
       ..add(RecommendPage())
-      ..add(RecommendPage())
       ..add(SearchPage())
       ..add(MyPage());
     // ..add(AirplayScreen());

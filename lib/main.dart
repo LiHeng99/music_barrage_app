@@ -2,13 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:music_barrage_app/common/player/player_state.dart';
-import 'package:music_barrage_app/common/widgets/custom_drawer.dart';
-import 'package:music_barrage_app/common/widgets/custom_page.dart';
-import 'package:music_barrage_app/common/widgets/glass_bottom_navigation_bar.dart';
 import 'package:music_barrage_app/common/widgets/glass_bottom_navigation_notifier.dart';
-import 'package:music_barrage_app/feature/home/pages/search_page.dart';
-import 'package:music_barrage_app/feature/my/pages/my_page.dart';
 import 'package:music_barrage_app/feature/recommend/pages/recommend_page.dart';
+import 'package:music_barrage_app/feature/recommend/widgets/recommend_app_bar_widget.dart';
 import 'package:music_barrage_app/feature/splash/pages/splash_screen.dart';
 import 'package:provider/provider.dart';
 
@@ -32,15 +28,6 @@ class MusicBarrageApp extends StatefulWidget {
 }
 
 class _MusicBarrageAppState extends State<MusicBarrageApp> {
-  // 底部导航栏选项对应的页面列表
-  static const List<Widget> _pages = <Widget>[
-    SplashScreen(),
-    RecommendPage(),
-    SearchPage(),
-    MyPage(),
-    // 添加更多页面
-  ];
-
   @override
   Widget build(BuildContext context) {
     SystemChrome.setEnabledSystemUIMode(
@@ -59,13 +46,8 @@ class _MusicBarrageAppState extends State<MusicBarrageApp> {
           debugShowCheckedModeBanner: false,
           title: "Music Barrage App",
           themeMode: ThemeMode.system,
-          home: SplashScreen(
-            // body: CustomPage(),
-            // GlassBottomNavigationBar(
-            //   currentIndex: 0,
-            //   onTap: (int index) {},
-            // ),
-          ),
+          home: RecommendPage(),
+          // home: SplashScreen(),
         );
       },
     );

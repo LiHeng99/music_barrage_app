@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:music_barrage_app/common/widgets/custom_page.dart';
-import 'package:music_barrage_app/feature/recommend/pages/recommend_page.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
