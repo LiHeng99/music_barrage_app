@@ -49,14 +49,7 @@ class _CustomPageState extends State<CustomPage> {
         padding: EdgeInsets.zero, // 将 body 的 padding 设为 0
         child: list[_selectedIndex],
       ),
-      appBar: AppBar(
-        automaticallyImplyLeading: false,
-        backgroundColor: backgroundColor,
-        // title: const Text('小娄宝贝'),
-        // toolbarHeight: 100,
-        // titleSpacing: 0, // 去掉左右的间距
-        title: const RecommendAppBarWidget(),
-      ),
+      appBar: const RecommendAppBarWidget(),
       // 使用 RecommendAppBarWidget 作为 AppBar,
       bottomNavigationBar: GlassBottomNavigationBar(
         currentIndex: _selectedIndex,

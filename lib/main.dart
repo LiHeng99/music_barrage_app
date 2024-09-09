@@ -6,6 +6,7 @@ import 'package:music_barrage_app/common/theme/dark_theme.dart';
 import 'package:music_barrage_app/common/theme/light_theme.dart';
 import 'package:music_barrage_app/common/widgets/custom_page.dart';
 import 'package:music_barrage_app/common/widgets/glass_bottom_navigation_notifier.dart';
+import 'package:music_barrage_app/feature/login/pages/login_page.dart';
 import 'package:music_barrage_app/feature/recommend/pages/recommend_page.dart';
 import 'package:music_barrage_app/feature/recommend/widgets/recommend_app_bar_widget.dart';
 import 'package:music_barrage_app/feature/splash/pages/splash_screen.dart';
@@ -54,7 +55,7 @@ class _MusicBarrageAppState extends State<MusicBarrageApp> {
           title: "Music Barrage App",
           theme: themeData,
           themeMode: ThemeMode.system,
-          home: const CustomPage(),
+          home: const LoginPage(),
           // home: SplashScreen(),
         );
       },

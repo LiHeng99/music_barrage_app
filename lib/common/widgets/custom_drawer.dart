@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:music_barrage_app/common/utils/coloors.dart';
+import 'package:music_barrage_app/feature/login/pages/login_page.dart';
 
 class CustomDrawer extends StatelessWidget {
   const CustomDrawer({super.key});
 
   @override
   Widget build(BuildContext context) {
-
     return Drawer(
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       child: ListView(
@@ -27,6 +27,17 @@ class CustomDrawer extends StatelessWidget {
             onTap: () {
               Navigator.pushReplacementNamed(context, '/');
             },
+          ),
+          ListTile(
+            title: TextButton(
+              onPressed: () {
+                Navigator.pushReplacement(
+                  context,
+                  MaterialPageRoute(builder: (context) => const LoginPage()),
+                );
+              },
+              child: Text('登录'),
+            ),
           ),
           ListTile(
             leading: Icon(Icons.settings),

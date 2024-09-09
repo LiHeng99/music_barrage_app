@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:music_barrage_app/common/utils/coloors.dart';
+import 'package:music_barrage_app/feature/login/pages/login_page.dart';
 import 'package:music_barrage_app/feature/recommend/widgets/horizontal_image_list.dart';
 import 'package:music_barrage_app/feature/recommend/widgets/vertical_list.dart';
 import 'package:music_barrage_app/models/file_info.dart';
@@ -13,6 +14,13 @@ class RecommendPage extends StatefulWidget {
 }
 
 class _RecommendPageState extends State<RecommendPage> {
+  //欢迎词
+  final welcomeByTime = TimeUtils.getTimeOfDay();
+
+  //开启沉浸模式
+  final welcomeRight = '开启沉浸模式';
+  final likeByRecommend = '根据你的喜欢推荐歌曲';
+
   @override
   Widget build(BuildContext context) {
     // 获取当前主题的背景颜色
@@ -32,7 +40,7 @@ class _RecommendPageState extends State<RecommendPage> {
                   children: [
                     Expanded(
                       child: Text(
-                        TimeUtils.getTimeOfDay(),
+                        welcomeByTime,
                         textAlign: TextAlign.left,
                         style: TextStyle(
                           fontSize: 20.0,
@@ -42,7 +50,7 @@ class _RecommendPageState extends State<RecommendPage> {
                     ),
                     Expanded(
                       child: Text(
-                        '开启沉浸模式',
+                        welcomeRight,
                         textAlign: TextAlign.right,
                         style: TextStyle(
                           color: Theme.of(context).textTheme.titleSmall?.color,
@@ -60,16 +68,16 @@ class _RecommendPageState extends State<RecommendPage> {
                   FileInfo().getTestData(),
                 ),
               ),
-              const Padding(
-                padding:
-                    EdgeInsets.only(left: 15, right: 15, top: 0, bottom: 10),
+              Padding(
+                padding: const EdgeInsets.only(
+                    left: 15, right: 15, top: 0, bottom: 10),
                 child: Row(
                   children: [
                     Expanded(
                       child: Text(
-                        '根据你的喜欢推荐歌曲',
+                        likeByRecommend,
                         textAlign: TextAlign.left,
-                        style: TextStyle(
+                        style: const TextStyle(
                           fontSize: 14.0,
                         ),
                       ),
@@ -88,7 +96,6 @@ class _RecommendPageState extends State<RecommendPage> {
                   ),
                 ),
               ),
-
             ],
           ),
         ),
