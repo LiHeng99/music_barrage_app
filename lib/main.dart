@@ -55,8 +55,8 @@ class _MusicBarrageAppState extends State<MusicBarrageApp> {
           title: "Music Barrage App",
           theme: themeData,
           themeMode: ThemeMode.system,
-          home: const LoginPage(),
-          // home: SplashScreen(),
+          home: const SplashScreen(),
+          // home: SplashScreen(),LoginPage
         );
       },
     );

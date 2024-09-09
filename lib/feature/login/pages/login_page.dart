@@ -35,11 +35,11 @@ class _LoginPage extends State<LoginPage> {
           children: [
             // 文字
             Expanded(
-              flex: 1,
+              flex: 2,
               child: Container(
                 alignment: Alignment.topRight,
                 padding: const EdgeInsets.only(
-                    top: 50, bottom: 0, left: 0, right: 15),
+                    top: 30, bottom: 0, left: 0, right: 15),
                 child: TextButton(
                   onPressed: onPressed,
                   child: Text(
@@ -53,7 +53,7 @@ class _LoginPage extends State<LoginPage> {
             ),
             // 图标
             Expanded(
-              flex: 4,
+              flex: 6,
               child: Center(
                 child: Container(
                   width: 80, // Width of the container
@@ -87,10 +87,11 @@ class _LoginPage extends State<LoginPage> {
             ),
             // 登录框
             Expanded(
-              flex: 6,
+              flex: 8,
               child: Center(
                 child: Container(
-                  padding: EdgeInsets.only(top: 0, bottom: 0, left: 50, right: 50),
+                  padding:
+                      EdgeInsets.only(top: 0, bottom: 0, left: 50, right: 50),
                   constraints: BoxConstraints(maxWidth: 400),
                   // Set a max width for the form
                   child: Column(
@@ -102,7 +103,7 @@ class _LoginPage extends State<LoginPage> {
                         // Add space between input fields and button
                         child: TextField(
                           decoration: InputDecoration(
-                            hintText: '用户名称',
+                            hintText: 'Username',
                             border: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(12.0),
                             ),
@@ -118,7 +119,7 @@ class _LoginPage extends State<LoginPage> {
                         child: TextField(
                           obscureText: true, // Hide password text
                           decoration: InputDecoration(
-                            hintText: '用户密码',
+                            hintText: 'Password',
                             border: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(12.0),
                             ),
@@ -135,7 +136,8 @@ class _LoginPage extends State<LoginPage> {
                           onPressed: onPressed,
                           style: TextButton.styleFrom(
                             foregroundColor: Colors.white,
-                            backgroundColor: Colors.purple.shade300.withOpacity(0.8),
+                            backgroundColor:
+                                Colors.purple.shade300.withOpacity(0.8),
                             // Set text color
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(
@@ -144,11 +146,45 @@ class _LoginPage extends State<LoginPage> {
                             padding: EdgeInsets.symmetric(
                                 vertical: 16.0), // Add vertical padding
                           ),
-                          child: Text('登录'),
+                          child: Text('LOGIN'),
                         ),
                       ),
                     ],
                   ),
+                ),
+              ),
+            ),
+            Expanded(
+              flex: 1,
+              child: Center(
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    TextButton(
+                      onPressed: () {  },
+                      child: Text(
+                        '其它方式登录',
+                        style: TextStyle(
+                            fontSize: 12,
+                            color: Theme.of(context).textTheme.titleSmall?.color),
+                      ),
+                    ),
+                    Text(
+                      '|',
+                      style: TextStyle(
+                          fontSize: 12,
+                          color: Theme.of(context).textTheme.titleSmall?.color),
+                    ),
+                    TextButton(
+                      onPressed: () {  },
+                      child: Text(
+                        '注册为新用户',
+                        style: TextStyle(
+                            fontSize: 12,
+                            color: Theme.of(context).textTheme.titleSmall?.color),
+                      ),
+                    ),
+                  ],
                 ),
               ),
             )

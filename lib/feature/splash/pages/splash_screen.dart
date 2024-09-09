@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:music_barrage_app/common/widgets/custom_page.dart';
+import 'package:music_barrage_app/feature/login/pages/login_page.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -16,7 +16,7 @@ class _SplashScreen extends State<SplashScreen> {
     Future.delayed(const Duration(seconds: 3), () {
       Navigator.pushReplacement(
         context,
-        MaterialPageRoute(builder: (context) => const CustomPage()),
+        MaterialPageRoute(builder: (context) => const LoginPage()),
       );
     });
   }
@@ -33,21 +33,3 @@ class _SplashScreen extends State<SplashScreen> {
     );
   }
 }
-
-// Scaffold
-// (
-// backgroundColor: Colors.white,
-// body: Center(
-// child: Column(
-// mainAxisAlignment: MainAxisAlignment.center,
-// children: <Widget>[
-// // 这里放置你的Logo或其他内容
-// // Image.asset('assets/logo.png', height: 100),
-// const SizedBox(height: 20),
-// const CircularProgressIndicator(), // 可选，表示加载状态
-// ],
-// )
-// ,
-// )
-// ,
-// );
