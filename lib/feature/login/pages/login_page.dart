@@ -68,7 +68,7 @@ class _LoginPage extends State<LoginPage> {
                     boxShadow: [
                       BoxShadow(
                         color: Colors.black.withOpacity(0.3),
-                        offset: Offset(4, 4), // Shadow offset
+                        offset: const Offset(4, 4), // Shadow offset
                         blurRadius: 8, // Shadow blur radius
                       ),
                     ],
@@ -90,40 +90,40 @@ class _LoginPage extends State<LoginPage> {
               flex: 8,
               child: Center(
                 child: Container(
-                  padding:
-                      EdgeInsets.only(top: 0, bottom: 0, left: 50, right: 50),
-                  constraints: BoxConstraints(maxWidth: 400),
+                  padding: const EdgeInsets.only(
+                      top: 0, bottom: 0, left: 50, right: 50),
+                  constraints: const BoxConstraints(maxWidth: 400),
                   // Set a max width for the form
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       // User name input field
                       Container(
-                        margin: EdgeInsets.only(bottom: 8.0),
+                        margin: const EdgeInsets.only(bottom: 8.0),
                         // Add space between input fields and button
                         child: TextField(
                           decoration: InputDecoration(
                             hintText: 'Username',
                             border: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(12.0),
+                              borderRadius: BorderRadius.circular(32.0),
                             ),
-                            contentPadding: EdgeInsets.symmetric(
+                            contentPadding: const EdgeInsets.symmetric(
                                 horizontal: 16.0, vertical: 12.0),
                           ),
                         ),
                       ),
                       // User password input field
                       Container(
-                        margin: EdgeInsets.only(bottom: 8.0),
+                        margin: const EdgeInsets.only(bottom: 8.0),
                         // Add space between input fields and button
                         child: TextField(
                           obscureText: true, // Hide password text
                           decoration: InputDecoration(
                             hintText: 'Password',
                             border: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(12.0),
+                              borderRadius: BorderRadius.circular(32.0),
                             ),
-                            contentPadding: EdgeInsets.symmetric(
+                            contentPadding: const EdgeInsets.symmetric(
                                 horizontal: 16.0, vertical: 12.0),
                           ),
                         ),
@@ -141,12 +141,12 @@ class _LoginPage extends State<LoginPage> {
                             // Set text color
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(
-                                  12.0), // Rounded corners
+                                  32.0), // Rounded corners
                             ),
-                            padding: EdgeInsets.symmetric(
+                            padding: const EdgeInsets.symmetric(
                                 vertical: 16.0), // Add vertical padding
                           ),
-                          child: Text('LOGIN'),
+                          child: const Text('LOGIN'),
                         ),
                       ),
                     ],
@@ -161,12 +161,13 @@ class _LoginPage extends State<LoginPage> {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     TextButton(
-                      onPressed: () {  },
+                      onPressed: () {},
                       child: Text(
                         '其它方式登录',
                         style: TextStyle(
                             fontSize: 12,
-                            color: Theme.of(context).textTheme.titleSmall?.color),
+                            color:
+                                Theme.of(context).textTheme.titleSmall?.color),
                       ),
                     ),
                     Text(
@@ -176,12 +177,13 @@ class _LoginPage extends State<LoginPage> {
                           color: Theme.of(context).textTheme.titleSmall?.color),
                     ),
                     TextButton(
-                      onPressed: () {  },
+                      onPressed: () {},
                       child: Text(
                         '注册为新用户',
                         style: TextStyle(
                             fontSize: 12,
-                            color: Theme.of(context).textTheme.titleSmall?.color),
+                            color:
+                                Theme.of(context).textTheme.titleSmall?.color),
                       ),
                     ),
                   ],
