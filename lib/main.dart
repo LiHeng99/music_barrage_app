@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:music_barrage_app/common/player/player_state.dart';
 import 'package:music_barrage_app/common/theme/dark_theme.dart';
 import 'package:music_barrage_app/common/theme/light_theme.dart';
+import 'package:music_barrage_app/common/theme/theme_notifier.dart';
 import 'package:music_barrage_app/common/widgets/custom_page.dart';
 import 'package:music_barrage_app/common/widgets/glass_bottom_navigation_notifier.dart';
 import 'package:music_barrage_app/feature/login/pages/login_page.dart';
@@ -16,6 +17,7 @@ void main() {
   runApp(
     MultiProvider(
       providers: [
+        ChangeNotifierProvider(create: (_) => ThemeNotifier()),
         ChangeNotifierProvider(create: (_) => PlayerState()),
         ChangeNotifierProvider(create: (_) => GlassBottomNavigationNotifier()),
       ],
@@ -35,8 +37,11 @@ class _MusicBarrageAppState extends State<MusicBarrageApp> {
 
   @override
   Widget build(BuildContext context) {
-    final brightness = MediaQuery.of(context).platformBrightness;
-    final ThemeData themeData = brightness == Brightness.dark ? darkTheme() : lightTheme();
+    // 使用 Provider 来获取当前主题
+    final isDarkMode = Provider.of<ThemeNotifier>(context).isDarkMode;
+    // final brightness = MediaQuery.of(context).platformBrightness;
+    final ThemeData themeData =  isDarkMode ? darkTheme() : lightTheme();
+    // final ThemeData themeData = brightness == Brightness.dark ? darkTheme() : lightTheme();
 
     SystemChrome.setEnabledSystemUIMode(
       SystemUiMode.edgeToEdge,
@@ -54,6 +59,7 @@ class _MusicBarrageAppState extends State<MusicBarrageApp> {
           debugShowCheckedModeBanner: false,
           title: "Music Barrage App",
           theme: themeData,
+          // theme: themeData,
           themeMode: ThemeMode.system,
           home: const SplashScreen(),
           // home: SplashScreen(),LoginPage

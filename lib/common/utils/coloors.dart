@@ -21,5 +21,5 @@ class Coloors {
   static const Color white = Color(0xFFFFFFFF);
   // static const Color redAccent = Color(0xFFE0245E);
 
-  // static const Color customColor = Colors.purple.shade50.withOpacity(1);
+  static Color customColor = Colors.purple.shade300;
 }

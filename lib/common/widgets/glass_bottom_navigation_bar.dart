@@ -73,7 +73,7 @@ class _GlassBottomNavigationBarState extends State<GlassBottomNavigationBar> {
               ),
             ],
             currentIndex: widget.currentIndex,
-            selectedItemColor: Colors.red,
+            selectedItemColor: Coloors.customColor,
             unselectedItemColor: Theme.of(context).iconTheme.color,
             showSelectedLabels: false,
             showUnselectedLabels: false,

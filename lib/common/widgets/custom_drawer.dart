@@ -1,12 +1,28 @@
 import 'package:flutter/material.dart';
-import 'package:music_barrage_app/common/utils/coloors.dart';
+import 'package:music_barrage_app/common/theme/theme_notifier.dart';
 import 'package:music_barrage_app/feature/login/pages/login_page.dart';
+import 'package:provider/provider.dart';
 
-class CustomDrawer extends StatelessWidget {
+class CustomDrawer extends StatefulWidget {
   const CustomDrawer({super.key});
 
   @override
+  State<CustomDrawer> createState() => _CustomDrawerState();
+}
+
+class _CustomDrawerState extends State<CustomDrawer> {
+  late bool _ThemeSwitch;
+
+  void _toggleSwitch(bool value) {
+    setState(() {
+      _ThemeSwitch = value;
+    });
+    Provider.of<ThemeNotifier>(context, listen: false).toggleTheme();
+  }
+
+  @override
   Widget build(BuildContext context) {
+    _ThemeSwitch = Provider.of<ThemeNotifier>(context).isDarkMode;
     return Drawer(
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       child: ListView(
@@ -28,31 +44,100 @@ class CustomDrawer extends StatelessWidget {
               Navigator.pushReplacementNamed(context, '/');
             },
           ),
-          ListTile(
-            title: TextButton(
-              onPressed: () {
-                Navigator.pushReplacement(
-                  context,
-                  MaterialPageRoute(builder: (context) => const LoginPage()),
-                );
-              },
-              child: Text('登录'),
+          // ListTile(
+          Card(
+            margin:
+                const EdgeInsets.only(top: 10, bottom: 5, left: 15, right: 15),
+            color: Colors.black.withOpacity(0.7),
+            child: const SizedBox(
+              height: 100,
+              width: 400,
+              child: Center(
+                  child: Text(
+                'VIP',
+                style: TextStyle(fontSize: 50),
+              )),
             ),
           ),
-          ListTile(
-            leading: Icon(Icons.settings),
-            title: Text('Settings'),
-            onTap: () {
-              Navigator.pushReplacementNamed(context, '/settings');
-            },
-          ),
-          ListTile(
-            leading: Icon(Icons.contact_mail),
-            title: Text('Contact'),
-            onTap: () {
-              Navigator.pushReplacementNamed(context, '/contact');
-            },
-          ),
+          // ),
+          Card(
+            margin:
+                const EdgeInsets.only(top: 5, bottom: 5, left: 15, right: 15),
+            child: Column(
+              children: [
+                Padding(
+                  padding: const EdgeInsets.only(right: 18.0, left: 18.0),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        '深夜模式',
+                        style: TextStyle(
+                            color:
+                                Theme.of(context).textTheme.titleSmall?.color),
+                      ),
+                      Transform.scale(
+                        scale: 0.8,
+                        // 缩放整个 Switch
+                        child: Switch(
+                          value: _ThemeSwitch,
+                          onChanged: _toggleSwitch,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.only(right: 16, left: 16),
+                  child: Divider(
+                    color: Colors.grey.withOpacity(0.2), // 线条颜色
+                    height: 1, // 线条上下间距
+                    thickness: 1, // 线条粗细
+                  ),
+                ),
+                Row(
+                  children: [
+                    IconButton(
+                      onPressed: () {},
+                      icon: const Icon(Icons.settings, size: 16),
+                    ),
+                    Text(
+                      '设置',
+                      style: TextStyle(
+                          color: Theme.of(context).textTheme.titleSmall?.color),
+                    )
+                  ],
+                ),
+                Padding(
+                  padding: const EdgeInsets.only(right: 16, left: 16),
+                  child: Divider(
+                    color: Colors.grey.withOpacity(0.2), // 线条颜色
+                    height: 1, // 线条上下间距
+                    thickness: 1, // 线条粗细
+                  ),
+                ),
+                Row(
+                  children: [
+                    IconButton(
+                      onPressed: () {
+                        Navigator.pushReplacement(
+                          context,
+                          MaterialPageRoute(
+                              builder: (context) => const LoginPage()),
+                        );
+                      },
+                      icon: const Icon(Icons.outbond, size: 16),
+                    ),
+                    Text(
+                      '注销',
+                      style: TextStyle(
+                          color: Theme.of(context).textTheme.titleSmall?.color),
+                    )
+                  ],
+                ),
+              ],
+            ),
+          )
         ],
       ),
     );

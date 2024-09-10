@@ -24,11 +24,10 @@ class _RecommendPageState extends State<RecommendPage> {
   @override
   Widget build(BuildContext context) {
     // 获取当前主题的背景颜色
-    final backgroundColor = Theme.of(context).scaffoldBackgroundColor;
     return Scaffold(
-      backgroundColor: backgroundColor,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       body: Padding(
-        padding: const EdgeInsets.only(left: 0, right: 0, top: 15, bottom: 0),
+        padding: const EdgeInsets.only(left: 0, right: 0, top: 0, bottom: 0),
         child: SingleChildScrollView(
           // 包裹整个内容以处理溢出问题
           child: Column(
