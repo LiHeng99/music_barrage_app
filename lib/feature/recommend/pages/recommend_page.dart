@@ -89,11 +89,18 @@ class _RecommendPageState extends State<RecommendPage> {
                     left: 15, right: 15, top: 0, bottom: 10),
                 child: SizedBox(
                   // 这里用 Expanded 之前的代替
-                  height: 400, // 根据需要设置高度
+                  height: 300, // 根据需要设置高度
                   child: VerticalList(
                     FileInfo().getTestData(),
                   ),
                 ),
+              ),
+              Padding(padding: const EdgeInsets.only(
+                  left: 0, right: 0, top: 0, bottom: 0),
+                  child: Image.network(
+                    'http://182.92.157.51:9000/apps/images/7d2f410791315d12a5d6931441cb940.jpg',
+                    fit: BoxFit.cover, // 保持图片比例填充
+                  ),
               ),
             ],
           ),

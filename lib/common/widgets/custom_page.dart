@@ -1,6 +1,7 @@
 import 'dart:developer';
 
 import 'package:flutter/material.dart';
+import 'package:music_barrage_app/common/player/bottom_player.dart';
 import 'package:music_barrage_app/common/utils/coloors.dart';
 import 'package:music_barrage_app/common/widgets/custom_drawer.dart';
 import 'package:music_barrage_app/common/widgets/glass_bottom_navigation_bar.dart';
@@ -47,7 +48,21 @@ class _CustomPageState extends State<CustomPage> {
       drawer: const CustomDrawer(),
       body: Container(
         padding: EdgeInsets.zero, // 将 body 的 padding 设为 0
-        child: list[_selectedIndex],
+        child: Stack(children: [
+          list[_selectedIndex],
+          // 半透明的音乐播放器组件
+          Positioned(
+            bottom: 0,
+            left: 0,
+            right: 0,
+            child: Container(
+              // margin: const EdgeInsets.only(top: 0, bottom: 0, left: 12, right: 12),
+              height: 60,
+              color: backgroundColor.withOpacity(0.95), // 半透明背景色
+              child: const BottomPlayer(), // 替换为您的音乐播放器组件
+            ),
+          ),
+        ]),
       ),
       appBar: const RecommendAppBarWidget(),
       // 使用 RecommendAppBarWidget 作为 AppBar,
