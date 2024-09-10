@@ -8,83 +8,107 @@ extension CustomThemedTheme on BuildContext {
 }
 
 class CustomThemeExtension extends ThemeExtension<CustomThemeExtension> {
-  static CustomThemeExtension lightMdoe = CustomThemeExtension(
-    circleImageColor: Color(0xFF25D366),
+  // 预定义的 light 模式
+  static final CustomThemeExtension lightMode = CustomThemeExtension(
+    circleImageColor: const Color(0xFF25D366),
     greyColor: Coloors.greyLight,
-    bludColor: Coloors.blueLight,
-    LangBtnBgColor: Colors.white,
-    LangBtnHighlightColor: Color(0xFFE8E8ED),
+    blueColor: Coloors.blueLight,
+    langBtnBgColor: Colors.white,
+    langBtnHighlightColor: const Color(0xFFE8E8ED),
     authAppBarTextColor: Coloors.greenLight,
     homeAppBarTextColor: Coloors.black,
     homeAppBarBgColor: Coloors.white,
+    gradientBackground: const LinearGradient(
+      colors: [Color(0xFFF3E5F5), Colors.white],
+      begin: Alignment.topCenter,
+      end: Alignment.bottomCenter,
+    ),
   );
 
-  static CustomThemeExtension darkMdoe = CustomThemeExtension(
+  // 预定义的 dark 模式
+  static final CustomThemeExtension darkMode = CustomThemeExtension(
     circleImageColor: Coloors.greenDark,
     greyColor: Coloors.greyDark,
-    bludColor: Coloors.blueDark,
-    LangBtnBgColor: Color(0xFF182229),
-    LangBtnHighlightColor: Color(0xFF09141A),
-    authAppBarTextColor: Color(0xFFE9EDEF),
+    blueColor: Coloors.blueDark,
+    langBtnBgColor: const Color(0xFF182229),
+    langBtnHighlightColor: const Color(0xFF09141A),
+    authAppBarTextColor: const Color(0xFFE9EDEF),
     homeAppBarTextColor: Coloors.white,
     homeAppBarBgColor: Coloors.black,
+    gradientBackground: const LinearGradient(
+      colors: [Color(0xFF09141A), Color(0xFF182229)],
+      begin: Alignment.topCenter,
+      end: Alignment.bottomCenter,
+    ),
   );
+
+  // 属性定义
   final Color? circleImageColor;
   final Color? greyColor;
-  final Color? bludColor;
-  final Color? LangBtnBgColor;
-  final Color? LangBtnHighlightColor;
+  final Color? blueColor;
+  final Color? langBtnBgColor;
+  final Color? langBtnHighlightColor;
   final Color? authAppBarTextColor;
   final Color? homeAppBarTextColor;
   final Color? homeAppBarBgColor;
+  final LinearGradient? gradientBackground; // 新增渐变背景属性
 
-  CustomThemeExtension({
+  const CustomThemeExtension({
     this.circleImageColor,
     this.greyColor,
-    this.bludColor,
-    this.LangBtnBgColor,
-    this.LangBtnHighlightColor,
+    this.blueColor,
+    this.langBtnBgColor,
+    this.langBtnHighlightColor,
     this.authAppBarTextColor,
     this.homeAppBarTextColor,
     this.homeAppBarBgColor,
+    this.gradientBackground,
   });
+
   @override
-  ThemeExtension<CustomThemeExtension> copyWith({
+  CustomThemeExtension copyWith({
     Color? circleImageColor,
     Color? greyColor,
-    Color? bludColor,
-    Color? LangBtnBgColor,
-    Color? LangBtnHighlightColor,
+    Color? blueColor,
+    Color? langBtnBgColor,
+    Color? langBtnHighlightColor,
     Color? authAppBarTextColor,
     Color? homeAppBarTextColor,
+    Color? homeAppBarBgColor,
+    LinearGradient? gradientBackground,
   }) {
     return CustomThemeExtension(
       circleImageColor: circleImageColor ?? this.circleImageColor,
       greyColor: greyColor ?? this.greyColor,
-      bludColor: bludColor ?? this.bludColor,
-      LangBtnBgColor: LangBtnBgColor ?? this.LangBtnBgColor,
+      blueColor: blueColor ?? this.blueColor,
+      langBtnBgColor: langBtnBgColor ?? this.langBtnBgColor,
+      langBtnHighlightColor:
+      langBtnHighlightColor ?? this.langBtnHighlightColor,
       authAppBarTextColor: authAppBarTextColor ?? this.authAppBarTextColor,
       homeAppBarTextColor: homeAppBarTextColor ?? this.homeAppBarTextColor,
-      LangBtnHighlightColor:
-          LangBtnHighlightColor ?? this.LangBtnHighlightColor,
+      homeAppBarBgColor: homeAppBarBgColor ?? this.homeAppBarBgColor,
+      gradientBackground: gradientBackground ?? this.gradientBackground,
     );
   }
 
   @override
-  ThemeExtension<CustomThemeExtension> lerp(
+  CustomThemeExtension lerp(
       ThemeExtension<CustomThemeExtension>? other, double t) {
     if (other is! CustomThemeExtension) return this;
     return CustomThemeExtension(
       circleImageColor: Color.lerp(circleImageColor, other.circleImageColor, t),
       greyColor: Color.lerp(greyColor, other.greyColor, t),
-      bludColor: Color.lerp(bludColor, other.bludColor, t),
-      LangBtnBgColor: Color.lerp(LangBtnBgColor, other.LangBtnBgColor, t),
+      blueColor: Color.lerp(blueColor, other.blueColor, t),
+      langBtnBgColor: Color.lerp(langBtnBgColor, other.langBtnBgColor, t),
+      langBtnHighlightColor:
+      Color.lerp(langBtnHighlightColor, other.langBtnHighlightColor, t),
       authAppBarTextColor:
-          Color.lerp(authAppBarTextColor, other.authAppBarTextColor, t),
+      Color.lerp(authAppBarTextColor, other.authAppBarTextColor, t),
       homeAppBarTextColor:
-          Color.lerp(homeAppBarTextColor, other.homeAppBarTextColor, t),
-      LangBtnHighlightColor:
-          Color.lerp(LangBtnHighlightColor, other.LangBtnHighlightColor, t),
+      Color.lerp(homeAppBarTextColor, other.homeAppBarTextColor, t),
+      homeAppBarBgColor: Color.lerp(homeAppBarBgColor, other.homeAppBarBgColor, t),
+      gradientBackground:
+      LinearGradient.lerp(gradientBackground, other.gradientBackground, t),
     );
   }
 }

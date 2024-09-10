@@ -6,10 +6,10 @@ import 'package:music_barrage_app/common/utils/coloors.dart';
 ThemeData lightTheme() {
   final ThemeData base = ThemeData.light();
   return base.copyWith(
-    // backgroundColor: Coloors.backgroudLight,
-    scaffoldBackgroundColor: Coloors.backgroudLight,
+    scaffoldBackgroundColor: Coloors.white,
+    // scaffoldBackgroundColor: Colors.purple.shade50.withOpacity(1),
     extensions: [
-      CustomThemeExtension.lightMdoe,
+      CustomThemeExtension.lightMode,
     ],
     appBarTheme: AppBarTheme(
       systemOverlayStyle: SystemUiOverlayStyle(

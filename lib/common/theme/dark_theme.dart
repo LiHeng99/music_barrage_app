@@ -6,11 +6,9 @@ import 'package:music_barrage_app/common/utils/coloors.dart';
 ThemeData darkTheme() {
   final ThemeData base = ThemeData.dark();
   return base.copyWith(
-    // backgroundColor: Coloors.backgroudDark,
-    scaffoldBackgroundColor: Coloors.black,
-    // scaffoldBackgroundColor: Coloors.backgroudDark,
+    scaffoldBackgroundColor: Coloors.backgroudDark,
     extensions: [
-      CustomThemeExtension.darkMdoe,
+      CustomThemeExtension.darkMode,
     ],
     appBarTheme: const AppBarTheme(
       systemOverlayStyle: SystemUiOverlayStyle(
@@ -46,5 +44,9 @@ ThemeData darkTheme() {
       // headline2: TextStyle(color: Coloors.white), // 标题2颜色
       // 根据需要继续定义其他文本样式
     ),
+    //输入框字体颜色
+    hintColor: Coloors.black,
+    textButtonTheme: const TextButtonThemeData(
+    )
   );
 }

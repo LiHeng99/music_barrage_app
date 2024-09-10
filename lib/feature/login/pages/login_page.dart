@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:music_barrage_app/common/extension/custom_theme_extensin.dart';
 import 'package:music_barrage_app/common/widgets/custom_page.dart';
 
 class LoginPage extends StatefulWidget {
@@ -21,15 +22,7 @@ class _LoginPage extends State<LoginPage> {
     return Scaffold(
       body: Container(
         decoration: BoxDecoration(
-          gradient: LinearGradient(
-            colors: [
-              Colors.purple.shade50.withOpacity(1),
-              Theme.of(context).scaffoldBackgroundColor
-            ],
-            stops: const [0.0, 1.0],
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-          ),
+          gradient: context.theme.gradientBackground, // 访问自定义渐变背景
         ),
         child: Column(
           children: [
@@ -61,10 +54,6 @@ class _LoginPage extends State<LoginPage> {
                   decoration: BoxDecoration(
                     color: Colors.purple.shade300.withOpacity(0.6),
                     shape: BoxShape.circle, // Makes the container circular
-                    // border: Border.all(
-                    //   color: Colors.purple.shade300, // Border color
-                    //   width: 1, // Border width
-                    // ),
                     boxShadow: [
                       BoxShadow(
                         color: Colors.black.withOpacity(0.3),
@@ -101,14 +90,37 @@ class _LoginPage extends State<LoginPage> {
                       Container(
                         margin: const EdgeInsets.only(bottom: 8.0),
                         // Add space between input fields and button
-                        child: TextField(
-                          decoration: InputDecoration(
-                            hintText: 'Username',
-                            border: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(32.0),
+                        child: SizedBox(
+                          height: 40,
+                          child: TextField(
+                            style: TextStyle(
+                              color: Theme.of(context)
+                                  .textTheme
+                                  .titleSmall
+                                  ?.color,
                             ),
-                            contentPadding: const EdgeInsets.symmetric(
-                                horizontal: 16.0, vertical: 12.0),
+                            decoration: InputDecoration(
+                              hintText: 'Username',
+                              border: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(32.0),
+                              ),
+                              contentPadding: const EdgeInsets.symmetric(
+                                  horizontal: 16.0, vertical: 0.0),
+                              enabledBorder: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(32.0),
+                                borderSide: const BorderSide(
+                                  color: Colors.grey, // 未选中时的边框颜色
+                                  width: 1.0,
+                                ),
+                              ),
+                              focusedBorder:  OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(32.0),
+                                borderSide: BorderSide(
+                                  color: Colors.purple.shade300.withOpacity(0.8), // 选中（输入时）的边框颜色
+                                  width: 1.0,
+                                ),
+                              ),
+                            ),
                           ),
                         ),
                       ),
@@ -116,15 +128,40 @@ class _LoginPage extends State<LoginPage> {
                       Container(
                         margin: const EdgeInsets.only(bottom: 8.0),
                         // Add space between input fields and button
-                        child: TextField(
-                          obscureText: true, // Hide password text
-                          decoration: InputDecoration(
-                            hintText: 'Password',
-                            border: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(32.0),
+                        child: SizedBox(
+                          height: 40,
+                          child: TextField(
+                            cursorColor: Colors.transparent,  // 光标颜色
+                            style: TextStyle(
+                              color: Theme.of(context)
+                                  .textTheme
+                                  .titleSmall
+                                  ?.color,
                             ),
-                            contentPadding: const EdgeInsets.symmetric(
-                                horizontal: 16.0, vertical: 12.0),
+                            obscureText: true, // Hide password text
+                            decoration: InputDecoration(
+                              hintText: 'Password',
+                              border: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(32.0),
+                              ),
+                              contentPadding: const EdgeInsets.symmetric(
+                                  horizontal: 16.0, vertical: 0.0),
+                              enabledBorder: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(32.0),
+                                borderSide: const BorderSide(
+                                  color: Colors.grey, // 未选中时的边框颜色
+                                  width: 1.0,
+                                ),
+                              ),
+                              focusedBorder:  OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(32.0),
+                                borderSide: BorderSide(
+                                  color: Colors.purple.shade300.withOpacity(0.8), // 选中（输入时）的边框颜色
+                                  width: 1.0,
+                                ),
+                              ),
+                            ),
+
                           ),
                         ),
                       ),
@@ -132,21 +169,24 @@ class _LoginPage extends State<LoginPage> {
                       SizedBox(
                         width: double.infinity,
                         // Ensure button matches the width of the input fields
-                        child: TextButton(
-                          onPressed: onPressed,
-                          style: TextButton.styleFrom(
-                            foregroundColor: Colors.white,
-                            backgroundColor:
-                                Colors.purple.shade300.withOpacity(0.8),
-                            // Set text color
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(
-                                  32.0), // Rounded corners
+                        child: SizedBox(
+                          height: 40,
+                          child: TextButton(
+                            onPressed: onPressed,
+                            style: TextButton.styleFrom(
+                              foregroundColor: Colors.white,
+                              backgroundColor:
+                                  Colors.purple.shade300.withOpacity(0.8),
+                              // Set text color
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(
+                                    32.0), // Rounded corners
+                              ),
+                              // padding: const EdgeInsets.symmetric(
+                              //     vertical: 0.0), // Add vertical padding
                             ),
-                            padding: const EdgeInsets.symmetric(
-                                vertical: 16.0), // Add vertical padding
+                            child: const Text('LOGIN'),
                           ),
-                          child: const Text('LOGIN'),
                         ),
                       ),
                     ],

@@ -13,11 +13,13 @@ class Coloors {
   static const Color greyLight = Color(0xFF667781);
 
   static const Color backgroudDark = Color(0xFF111B21);
-  static const Color backgroudLight = Color(0xFFFFFFFF);
+  static const Color backgroudLight = Color(0xFFF1F1F1);
 
   static const Color greyBcakground = Color(0xFF202C33);
 
   static const Color black = Color(0xFF000000);
   static const Color white = Color(0xFFFFFFFF);
   // static const Color redAccent = Color(0xFFE0245E);
+
+  // static const Color customColor = Colors.purple.shade50.withOpacity(1);
 }
