@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:music_barrage_app/common/extension/custom_theme_extensin.dart';
 import 'package:music_barrage_app/common/widgets/custom_page.dart';
+import 'package:music_barrage_app/language/generated/l10n.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -36,7 +37,7 @@ class _LoginPage extends State<LoginPage> {
                 child: TextButton(
                   onPressed: onPressed,
                   child: Text(
-                    '立即体验',
+                    S.of(context).experience,
                     style: TextStyle(
                         fontSize: 12,
                         color: Theme.of(context).textTheme.titleSmall?.color),
@@ -94,13 +95,11 @@ class _LoginPage extends State<LoginPage> {
                           height: 40,
                           child: TextField(
                             style: TextStyle(
-                              color: Theme.of(context)
-                                  .textTheme
-                                  .titleSmall
-                                  ?.color,
+                              color:
+                                  Theme.of(context).textTheme.titleSmall?.color,
                             ),
                             decoration: InputDecoration(
-                              hintText: 'Username',
+                              hintText: S.of(context).username,
                               border: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(32.0),
                               ),
@@ -113,10 +112,11 @@ class _LoginPage extends State<LoginPage> {
                                   width: 1.0,
                                 ),
                               ),
-                              focusedBorder:  OutlineInputBorder(
+                              focusedBorder: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(32.0),
                                 borderSide: BorderSide(
-                                  color: Colors.purple.shade300.withOpacity(0.8), // 选中（输入时）的边框颜色
+                                  color: Colors.purple.shade300
+                                      .withOpacity(0.8), // 选中（输入时）的边框颜色
                                   width: 1.0,
                                 ),
                               ),
@@ -131,16 +131,14 @@ class _LoginPage extends State<LoginPage> {
                         child: SizedBox(
                           height: 40,
                           child: TextField(
-                            cursorColor: Colors.transparent,  // 光标颜色
+                            cursorColor: Colors.transparent, // 光标颜色
                             style: TextStyle(
-                              color: Theme.of(context)
-                                  .textTheme
-                                  .titleSmall
-                                  ?.color,
+                              color:
+                                  Theme.of(context).textTheme.titleSmall?.color,
                             ),
                             obscureText: true, // Hide password text
                             decoration: InputDecoration(
-                              hintText: 'Password',
+                              hintText: S.of(context).password,
                               border: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(32.0),
                               ),
@@ -153,15 +151,15 @@ class _LoginPage extends State<LoginPage> {
                                   width: 1.0,
                                 ),
                               ),
-                              focusedBorder:  OutlineInputBorder(
+                              focusedBorder: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(32.0),
                                 borderSide: BorderSide(
-                                  color: Colors.purple.shade300.withOpacity(0.8), // 选中（输入时）的边框颜色
+                                  color: Colors.purple.shade300
+                                      .withOpacity(0.8), // 选中（输入时）的边框颜色
                                   width: 1.0,
                                 ),
                               ),
                             ),
-
                           ),
                         ),
                       ),
@@ -185,7 +183,7 @@ class _LoginPage extends State<LoginPage> {
                               // padding: const EdgeInsets.symmetric(
                               //     vertical: 0.0), // Add vertical padding
                             ),
-                            child: const Text('LOGIN'),
+                            child: Text(S.of(context).login),
                           ),
                         ),
                       ),
@@ -203,7 +201,7 @@ class _LoginPage extends State<LoginPage> {
                     TextButton(
                       onPressed: () {},
                       child: Text(
-                        '其它方式登录',
+                        S.of(context).otherwise,
                         style: TextStyle(
                             fontSize: 12,
                             color:
@@ -219,7 +217,7 @@ class _LoginPage extends State<LoginPage> {
                     TextButton(
                       onPressed: () {},
                       child: Text(
-                        '注册为新用户',
+                        S.of(context).register,
                         style: TextStyle(
                             fontSize: 12,
                             color:

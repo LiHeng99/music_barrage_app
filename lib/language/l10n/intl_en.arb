@@ -1,0 +1,8 @@
+{
+  "login": "LOGIN",
+  "username": "Username",
+  "password": "Password",
+  "experience": "Experience",
+  "otherwise": "Otherwise",
+  "register": "Register"
+}

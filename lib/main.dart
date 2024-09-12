@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:music_barrage_app/common/player/player_state.dart';
 import 'package:music_barrage_app/common/theme/dark_theme.dart';
@@ -11,12 +12,15 @@ import 'package:music_barrage_app/feature/login/pages/login_page.dart';
 import 'package:music_barrage_app/feature/recommend/pages/recommend_page.dart';
 import 'package:music_barrage_app/feature/recommend/widgets/recommend_app_bar_widget.dart';
 import 'package:music_barrage_app/feature/splash/pages/splash_screen.dart';
+import 'package:music_barrage_app/language/generated/l10n.dart';
+import 'package:music_barrage_app/language/language_notifier.dart';
 import 'package:provider/provider.dart';
 
 void main() {
   runApp(
     MultiProvider(
       providers: [
+        ChangeNotifierProvider(create: (_) => LanguageNotifier()),
         ChangeNotifierProvider(create: (_) => ThemeNotifier()),
         ChangeNotifierProvider(create: (_) => PlayerState()),
         ChangeNotifierProvider(create: (_) => GlassBottomNavigationNotifier()),
@@ -39,6 +43,7 @@ class _MusicBarrageAppState extends State<MusicBarrageApp> {
   Widget build(BuildContext context) {
     // 使用 Provider 来获取当前主题
     final isDarkMode = Provider.of<ThemeNotifier>(context).isDarkMode;
+    final languageNotifier = Provider.of<LanguageNotifier>(context);
     // final brightness = MediaQuery.of(context).platformBrightness;
     final ThemeData themeData =  isDarkMode ? darkTheme() : lightTheme();
     // final ThemeData themeData = brightness == Brightness.dark ? darkTheme() : lightTheme();
@@ -56,10 +61,18 @@ class _MusicBarrageAppState extends State<MusicBarrageApp> {
       splitScreenMode: true,
       builder: (context, child) {
         return MaterialApp(
+          locale: languageNotifier.locale, // 动态设置语言
+          localizationsDelegates: const [
+            S.delegate, // 自动生成的国际化类
+            GlobalMaterialLocalizations.delegate,
+            GlobalWidgetsLocalizations.delegate,
+            GlobalCupertinoLocalizations.delegate,
+          ],
+          supportedLocales: S.delegate.supportedLocales, // 支持的语言
+
           debugShowCheckedModeBanner: false,
           title: "Music Barrage App",
           theme: themeData,
-          // theme: themeData,
           themeMode: ThemeMode.system,
           home: const SplashScreen(),
           // home: SplashScreen(),LoginPage

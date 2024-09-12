@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:music_barrage_app/common/theme/theme_notifier.dart';
 import 'package:music_barrage_app/feature/login/pages/login_page.dart';
+import 'package:music_barrage_app/language/language_notifier.dart';
 import 'package:provider/provider.dart';
 
 class CustomDrawer extends StatefulWidget {
@@ -22,6 +23,8 @@ class _CustomDrawerState extends State<CustomDrawer> {
 
   @override
   Widget build(BuildContext context) {
+    int? selectedValue = 1; // 默认选中的值
+    final languageNotifier = Provider.of<LanguageNotifier>(context);
     _ThemeSwitch = Provider.of<ThemeNotifier>(context).isDarkMode;
     return Drawer(
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
@@ -66,7 +69,7 @@ class _CustomDrawerState extends State<CustomDrawer> {
             child: Column(
               children: [
                 Padding(
-                  padding: const EdgeInsets.only(right: 18.0, left: 18.0),
+                  padding: const EdgeInsets.only(right: 16.0, left: 16.0),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
@@ -88,25 +91,97 @@ class _CustomDrawerState extends State<CustomDrawer> {
                   ),
                 ),
                 Padding(
-                  padding: const EdgeInsets.only(right: 16, left: 16),
+                  padding: const EdgeInsets.only(
+                      right: 16, left: 16, top: 0, bottom: 0),
                   child: Divider(
                     color: Colors.grey.withOpacity(0.2), // 线条颜色
                     height: 1, // 线条上下间距
                     thickness: 1, // 线条粗细
                   ),
                 ),
-                Row(
-                  children: [
-                    IconButton(
-                      onPressed: () {},
-                      icon: const Icon(Icons.settings, size: 16),
-                    ),
-                    Text(
-                      '设置',
-                      style: TextStyle(
-                          color: Theme.of(context).textTheme.titleSmall?.color),
-                    )
-                  ],
+                Padding(
+                  padding: const EdgeInsets.only(
+                      right: 32, left: 16, top: 10, bottom: 10),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        '切换语言',
+                        style: TextStyle(
+                            color:
+                                Theme.of(context).textTheme.titleSmall?.color),
+                      ),
+                      GestureDetector(
+                        onTap: () {
+                          showDialog(
+                            context: context,
+                            builder: (BuildContext context) {
+                              return AlertDialog(
+                                title: Text(
+                                  '切换语言',
+                                  style: TextStyle(
+                                      color: Theme.of(context)
+                                          .textTheme
+                                          .titleSmall
+                                          ?.color),
+                                ),
+                                content: Column(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: <Widget>[
+                                      RadioListTile<int>(
+                                        title: Text('系统默认'),
+                                        value: 1,
+                                        groupValue: selectedValue,
+                                        onChanged: (int? value) {
+                                          setState(() {
+                                            selectedValue = value;
+                                          });
+                                        },
+                                      ),
+                                      RadioListTile<int>(
+                                        title: Text('简体中文'),
+                                        value: 2,
+                                        groupValue: selectedValue,
+                                        onChanged: (int? value) {
+                                          setState(() {
+                                            selectedValue = value;
+                                          });
+                                          languageNotifier.setLocale(Locale('zh'));
+                                        },
+                                      ),
+                                      RadioListTile<int>(
+                                        title: Text('English'),
+                                        value: 3,
+                                        groupValue: selectedValue,
+                                        onChanged: (int? value) {
+                                          setState(() {
+                                            selectedValue = value;
+                                          });
+                                        },
+                                      ),
+                                    ]),
+                                actions: [
+                                  TextButton(
+                                    onPressed: () {
+                                      Navigator.of(context).pop(); // 关闭弹框
+                                    },
+                                    child: Text('关闭'),
+                                  ),
+                                ],
+                              );
+                            },
+                          );
+                        },
+                        child: Text(
+                          '默认',
+                          style: TextStyle(
+                            color:
+                                Theme.of(context).textTheme.titleSmall?.color,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
                 Padding(
                   padding: const EdgeInsets.only(right: 16, left: 16),
@@ -116,24 +191,61 @@ class _CustomDrawerState extends State<CustomDrawer> {
                     thickness: 1, // 线条粗细
                   ),
                 ),
-                Row(
-                  children: [
-                    IconButton(
-                      onPressed: () {
-                        Navigator.pushReplacement(
-                          context,
-                          MaterialPageRoute(
-                              builder: (context) => const LoginPage()),
-                        );
-                      },
-                      icon: const Icon(Icons.outbond, size: 16),
-                    ),
-                    Text(
-                      '注销',
-                      style: TextStyle(
-                          color: Theme.of(context).textTheme.titleSmall?.color),
-                    )
-                  ],
+                GestureDetector(
+                  onTap: () {
+                    Navigator.pushReplacement(
+                      context,
+                      MaterialPageRoute(
+                          builder: (context) => const LoginPage()),
+                    );
+                  },
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.start, // 图标和文字从左开始排列
+                    children: [
+                      const Padding(
+                        padding: EdgeInsets.all(12.0),
+                        child: Icon(Icons.settings, size: 16),
+                      ),
+                      Text(
+                        '设置',
+                        style: TextStyle(
+                            color:
+                                Theme.of(context).textTheme.titleSmall?.color),
+                      )
+                    ],
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.only(right: 16, left: 16),
+                  child: Divider(
+                    color: Colors.grey.withOpacity(0.2), // 线条颜色
+                    height: 1, // 线条上下间距
+                    thickness: 1, // 线条粗细
+                  ),
+                ),
+                GestureDetector(
+                  onTap: () {
+                    Navigator.pushReplacement(
+                      context,
+                      MaterialPageRoute(
+                          builder: (context) => const LoginPage()),
+                    );
+                  },
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.start, // 图标和文字从左开始排列
+                    children: [
+                      const Padding(
+                        padding: EdgeInsets.all(12.0),
+                        child: Icon(Icons.outbond, size: 16),
+                      ),
+                      Text(
+                        '注销',
+                        style: TextStyle(
+                            color:
+                                Theme.of(context).textTheme.titleSmall?.color),
+                      )
+                    ],
+                  ),
                 ),
               ],
             ),
