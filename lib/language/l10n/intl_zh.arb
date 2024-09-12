@@ -1,0 +1,8 @@
+{
+  "login": "登录",
+  "username": "账户",
+  "password": "密码",
+  "experience": "立即体验",
+  "otherwise": "其他方式登录",
+  "register": "注册为新用户"
+}
