@@ -143,10 +143,10 @@ class _CustomDrawerState extends State<CustomDrawer> {
                                         value: 2,
                                         groupValue: selectedValue,
                                         onChanged: (int? value) {
+                                          languageNotifier.setLocale(Locale('zh'));
                                           setState(() {
                                             selectedValue = value;
                                           });
-                                          languageNotifier.setLocale(Locale('zh'));
                                         },
                                       ),
                                       RadioListTile<int>(
@@ -154,6 +154,7 @@ class _CustomDrawerState extends State<CustomDrawer> {
                                         value: 3,
                                         groupValue: selectedValue,
                                         onChanged: (int? value) {
+                                          languageNotifier.setLocale(Locale('en'));
                                           setState(() {
                                             selectedValue = value;
                                           });
@@ -165,7 +166,7 @@ class _CustomDrawerState extends State<CustomDrawer> {
                                     onPressed: () {
                                       Navigator.of(context).pop(); // 关闭弹框
                                     },
-                                    child: Text('关闭'),
+                                    child: Text('确认'),
                                   ),
                                 ],
                               );
@@ -173,7 +174,7 @@ class _CustomDrawerState extends State<CustomDrawer> {
                           );
                         },
                         child: Text(
-                          '默认',
+                          languageNotifier.getLanguageType(),
                           style: TextStyle(
                             color:
                                 Theme.of(context).textTheme.titleSmall?.color,
