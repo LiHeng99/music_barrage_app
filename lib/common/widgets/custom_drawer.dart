@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:music_barrage_app/common/theme/theme_notifier.dart';
 import 'package:music_barrage_app/feature/login/pages/login_page.dart';
-import 'package:music_barrage_app/language/language_notifier.dart';
+import 'package:music_barrage_app/common/global/language_notifier.dart';
 import 'package:provider/provider.dart';
 
 class CustomDrawer extends StatefulWidget {

@@ -13,7 +13,7 @@ import 'package:music_barrage_app/feature/recommend/pages/recommend_page.dart';
 import 'package:music_barrage_app/feature/recommend/widgets/recommend_app_bar_widget.dart';
 import 'package:music_barrage_app/feature/splash/pages/splash_screen.dart';
 import 'package:music_barrage_app/language/generated/l10n.dart';
-import 'package:music_barrage_app/language/language_notifier.dart';
+import 'package:music_barrage_app/common/global/language_notifier.dart';
 import 'package:provider/provider.dart';
 
 void main() {
