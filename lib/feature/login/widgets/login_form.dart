@@ -49,7 +49,7 @@ class _LoginFormState extends State<LoginForm> {
 
       // 显示登录成功的 SnackBar
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('登录成功，欢迎 ${user.username}')),
+        SnackBar(content: Text('登录成功，欢迎 ${user?.nickName}')),
       );
     } catch (e) {
       // 登录失败处理
