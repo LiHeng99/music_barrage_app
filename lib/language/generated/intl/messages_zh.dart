@@ -24,9 +24,12 @@ class MessageLookup extends MessageLookupByLibrary {
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
         "experience": MessageLookupByLibrary.simpleMessage("立即体验"),
         "login": MessageLookupByLibrary.simpleMessage("登录"),
+        "loginPage": MessageLookupByLibrary.simpleMessage("返回登录页面"),
+        "nickName": MessageLookupByLibrary.simpleMessage("昵称"),
         "otherwise": MessageLookupByLibrary.simpleMessage("其他方式登录"),
         "password": MessageLookupByLibrary.simpleMessage("密码"),
-        "register": MessageLookupByLibrary.simpleMessage("注册为新用户"),
+        "register": MessageLookupByLibrary.simpleMessage("注册"),
+        "registerNewUser": MessageLookupByLibrary.simpleMessage("注册为新用户"),
         "username": MessageLookupByLibrary.simpleMessage("账户")
       };
 }

@@ -1,8 +1,11 @@
 {
   "login": "LOGIN",
   "username": "Username",
+  "nickName": "Nick name",
   "password": "Password",
   "experience": "Experience",
   "otherwise": "Otherwise",
-  "register": "Register"
+  "register": "Register",
+  "registerNewUser": "Register",
+  "loginPage": "Login"
 }

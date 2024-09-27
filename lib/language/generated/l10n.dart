@@ -70,6 +70,16 @@ class S {
     );
   }
 
+  /// `昵称`
+  String get nickName {
+    return Intl.message(
+      '昵称',
+      name: 'nickName',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `密码`
   String get password {
     return Intl.message(
@@ -100,11 +110,31 @@ class S {
     );
   }
 
-  /// `注册为新用户`
+  /// `注册`
   String get register {
     return Intl.message(
-      '注册为新用户',
+      '注册',
       name: 'register',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `注册为新用户`
+  String get registerNewUser {
+    return Intl.message(
+      '注册为新用户',
+      name: 'registerNewUser',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `返回登录页面`
+  String get loginPage {
+    return Intl.message(
+      '返回登录页面',
+      name: 'loginPage',
       desc: '',
       args: [],
     );

@@ -24,9 +24,12 @@ class MessageLookup extends MessageLookupByLibrary {
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
         "experience": MessageLookupByLibrary.simpleMessage("Experience"),
         "login": MessageLookupByLibrary.simpleMessage("LOGIN"),
+        "loginPage": MessageLookupByLibrary.simpleMessage("Login"),
+        "nickName": MessageLookupByLibrary.simpleMessage("Nick name"),
         "otherwise": MessageLookupByLibrary.simpleMessage("Otherwise"),
         "password": MessageLookupByLibrary.simpleMessage("Password"),
         "register": MessageLookupByLibrary.simpleMessage("Register"),
+        "registerNewUser": MessageLookupByLibrary.simpleMessage("Register"),
         "username": MessageLookupByLibrary.simpleMessage("Username")
       };
 }

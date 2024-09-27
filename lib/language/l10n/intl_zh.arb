@@ -1,8 +1,11 @@
 {
   "login": "登录",
   "username": "账户",
+  "nickName": "昵称",
   "password": "密码",
   "experience": "立即体验",
   "otherwise": "其他方式登录",
-  "register": "注册为新用户"
+  "register": "注册",
+  "registerNewUser": "注册为新用户",
+  "loginPage": "返回登录页面"
 }

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:music_barrage_app/common/extension/custom_theme_extensin.dart';
 import 'package:music_barrage_app/common/widgets/custom_page.dart';
 import 'package:music_barrage_app/feature/login/widgets/login_form.dart';
+import 'package:music_barrage_app/feature/login/widgets/register_form_widget.dart';
 import 'package:music_barrage_app/language/generated/l10n.dart';
 
 class LoginPage extends StatefulWidget {
@@ -12,6 +13,7 @@ class LoginPage extends StatefulWidget {
 }
 
 class _LoginPage extends State<LoginPage> {
+  bool isLoginForm = true; // 初始状态为显示登录表单
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -75,7 +77,7 @@ class _LoginPage extends State<LoginPage> {
                 ),
               ),
             ),
-            LoginForm(),
+            isLoginForm ? LoginForm() : const RegisterFormWidget(),
             Expanded(
               flex: 1,
               child: Center(
@@ -99,9 +101,21 @@ class _LoginPage extends State<LoginPage> {
                           color: Theme.of(context).textTheme.titleSmall?.color),
                     ),
                     TextButton(
-                      onPressed: () {},
+                      onPressed: () {
+                        setState(() {
+                          isLoginForm = !isLoginForm; // 切换表单
+                        });
+                        // Navigator.pushReplacement(
+                        //   context,
+                        //   MaterialPageRoute(
+                        //     builder: (context) => const RegisterPage(),
+                        //   ),
+                        // );
+                      },
                       child: Text(
-                        S.of(context).register,
+                        isLoginForm
+                            ? S.of(context).registerNewUser
+                            : S.of(context).loginPage,
                         style: TextStyle(
                             fontSize: 12,
                             color:
