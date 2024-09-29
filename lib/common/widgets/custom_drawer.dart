@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:music_barrage_app/common/theme/theme_notifier.dart';
+import 'package:music_barrage_app/feature/home/widgets/select_files_page.dart';
 import 'package:music_barrage_app/feature/login/pages/login_page.dart';
 import 'package:music_barrage_app/common/global/language_notifier.dart';
 import 'package:provider/provider.dart';
@@ -181,6 +182,37 @@ class _CustomDrawerState extends State<CustomDrawer> {
                           ),
                         ),
                       ),
+                    ],
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.only(right: 16, left: 16),
+                  child: Divider(
+                    color: Colors.grey.withOpacity(0.2), // 线条颜色
+                    height: 1, // 线条上下间距
+                    thickness: 1, // 线条粗细
+                  ),
+                ),
+                GestureDetector(
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (context) => const SelectFilesPage()),
+                    );
+                  },
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.start, // 图标和文字从左开始排列
+                    children: [
+                      const Padding(
+                        padding: EdgeInsets.all(12.0),
+                        child: Icon(Icons.music_note, size: 16),
+                      ),
+                      Text(
+                        '歌曲源',
+                        style: TextStyle(
+                            color:
+                            Theme.of(context).textTheme.titleSmall?.color),
+                      )
                     ],
                   ),
                 ),
