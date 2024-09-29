@@ -4,7 +4,7 @@ import 'dart:io';
 import 'package:flutter/services.dart' show ByteData, rootBundle;
 import 'package:music_barrage_app/common/model/music/music.dart';
 import 'package:music_barrage_app/common/model/user/user.dart';
-// import 'package:music_barrage_app/feature/home/pages/search_page.dart';
+// import 'package:music_barrage_app/feature/home/pages/home_page.dart';
 // ignore: depend_on_referenced_packages
 import 'package:path/path.dart' show join;
 // ignore: depend_on_referenced_packages

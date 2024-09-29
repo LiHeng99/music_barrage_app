@@ -5,7 +5,8 @@ import 'package:music_barrage_app/common/player/bottom_player.dart';
 import 'package:music_barrage_app/common/utils/coloors.dart';
 import 'package:music_barrage_app/common/widgets/custom_drawer.dart';
 import 'package:music_barrage_app/common/widgets/glass_bottom_navigation_bar.dart';
-import 'package:music_barrage_app/feature/home/pages/search_page.dart';
+import 'package:music_barrage_app/feature/home/pages/home_page.dart';
+import 'package:music_barrage_app/feature/home/widgets/home_app_bar_widget.dart';
 import 'package:music_barrage_app/feature/my/pages/my_page.dart';
 import 'package:music_barrage_app/feature/recommend/pages/recommend_page.dart';
 import 'package:music_barrage_app/feature/recommend/widgets/recommend_app_bar_widget.dart';
@@ -28,13 +29,19 @@ class _CustomPageState extends State<CustomPage> {
   }
 
   List<Widget> list = [];
+  List<Widget> appBarList = [];
 
   @override
   void initState() {
     list
       ..add(const RecommendPage())
-      ..add(const SearchPage())
+      ..add(const HomePage())
       ..add(const MyPage());
+
+    appBarList
+      ..add(const RecommendAppBarWidget())
+      ..add(const HomeAppBarWidget())
+      ..add(const RecommendAppBarWidget());
     super.initState();
   }
 
@@ -64,7 +71,7 @@ class _CustomPageState extends State<CustomPage> {
           ),
         ]),
       ),
-      appBar: const RecommendAppBarWidget(),
+      appBar: appBarList[_selectedIndex] as PreferredSizeWidget,
       // 使用 RecommendAppBarWidget 作为 AppBar,
       bottomNavigationBar: GlassBottomNavigationBar(
         currentIndex: _selectedIndex,

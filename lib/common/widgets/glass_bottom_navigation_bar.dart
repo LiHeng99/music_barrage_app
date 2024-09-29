@@ -3,7 +3,7 @@ import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:music_barrage_app/common/utils/coloors.dart';
 import 'package:music_barrage_app/common/widgets/glass_bottom_navigation_notifier.dart';
-import 'package:music_barrage_app/feature/home/pages/search_page.dart';
+import 'package:music_barrage_app/feature/home/pages/home_page.dart';
 import 'package:music_barrage_app/feature/my/pages/my_page.dart';
 import 'package:music_barrage_app/feature/recommend/pages/recommend_page.dart';
 import 'package:provider/provider.dart';
@@ -27,7 +27,7 @@ class _GlassBottomNavigationBarState extends State<GlassBottomNavigationBar> {
   void initState() {
     list
       ..add(RecommendPage())
-      ..add(SearchPage())
+      ..add(HomePage())
       ..add(MyPage());
     // ..add(AirplayScreen());
 

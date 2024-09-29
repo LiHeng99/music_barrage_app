@@ -1,5 +1,4 @@
 import 'dart:developer';
-import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:music_barrage_app/common/db/database_helper.dart';
@@ -7,26 +6,20 @@ import 'package:music_barrage_app/common/model/music/music.dart';
 import 'package:music_barrage_app/common/music_utils/utils/audio_icker_util.dart';
 import 'package:music_barrage_app/common/player/bottom_player.dart';
 import 'package:music_barrage_app/common/player/player_state.dart';
-import 'package:music_barrage_app/common/utils/coloors.dart';
-import 'package:music_barrage_app/common/widgets/custom_drawer.dart';
-import 'package:music_barrage_app/common/widgets/glass_bottom_navigation_bar.dart';
-import 'package:music_barrage_app/common/widgets/glass_bottom_navigation_notifier.dart';
-import 'package:music_barrage_app/feature/home/widgets/music_info_card.dart';
-import 'package:music_barrage_app/feature/home/widgets/search_app_bar_widget.dart';
 import 'package:provider/provider.dart';
 
-class SearchPage extends StatefulWidget {
-  const SearchPage({super.key});
+class HomePage extends StatefulWidget {
+  const HomePage({super.key});
 
   @override
-  State<SearchPage> createState() => _SearchPageState();
+  State<HomePage> createState() => _HomePageState();
 }
 
 late Music music;
 
 List<Music> musicList = [];
 
-class _SearchPageState extends State<SearchPage>
+class _HomePageState extends State<HomePage>
     with SingleTickerProviderStateMixin {
   //弹窗方法封装
   void showAlertDialog(BuildContext context) {
@@ -142,37 +135,37 @@ class _SearchPageState extends State<SearchPage>
       body: Column(
         // mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          SearchAppBarWidget(
-            onPressed: () {
-              showAlertDialog(context);
-              setState(() {
-                playerState.musicList = musicList;
-              });
-            },
-          ),
-          Expanded(
-            child: ListView.builder(
-              itemCount: playerState.musicList.length,
-              itemBuilder: (context, index) {
-                return MusicInfoCard(
-                  music: playerState.musicList[index],
-                  delete: () {
-                    //删除的是当前播放曲目 后 切换到下一曲
-                    //否则无变化
-                    log("删除 ${playerState.isPlaying}");
-                    if (playerState.isPlaying) {
-                      if (playerState.music.title ==
-                          playerState.musicList[index].title) {
-                        playerState.next();
-                      }
-                    }
-                    deleteMusic(musicList[index]);
-                  },
-                  // music: musicList[index],
-                );
-              },
-            ),
-          ),
+          // SearchAppBarWidget(
+          //   onPressed: () {
+          //     showAlertDialog(context);
+          //     setState(() {
+          //       playerState.musicList = musicList;
+          //     });
+          //   },
+          // ),
+          // Expanded(
+          //   child: ListView.builder(
+          //     itemCount: playerState.musicList.length,
+          //     itemBuilder: (context, index) {
+          //       return MusicInfoCard(
+          //         music: playerState.musicList[index],
+          //         delete: () {
+          //           //删除的是当前播放曲目 后 切换到下一曲
+          //           //否则无变化
+          //           log("删除 ${playerState.isPlaying}");
+          //           if (playerState.isPlaying) {
+          //             if (playerState.music.title ==
+          //                 playerState.musicList[index].title) {
+          //               playerState.next();
+          //             }
+          //           }
+          //           deleteMusic(musicList[index]);
+          //         },
+          //         // music: musicList[index],
+          //       );
+          //     },
+          //   ),
+          // ),
           //底部播放器
           Padding(
             padding: const EdgeInsets.only(bottom: 40.0),
