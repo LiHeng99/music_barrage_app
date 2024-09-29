@@ -3,6 +3,7 @@ import 'dart:developer';
 import 'dart:io';
 import 'package:flutter/services.dart' show ByteData, rootBundle;
 import 'package:music_barrage_app/common/model/music/music.dart';
+import 'package:music_barrage_app/common/model/music/music_source.dart';
 import 'package:music_barrage_app/common/model/user/user.dart';
 // import 'package:music_barrage_app/feature/home/pages/home_page.dart';
 // ignore: depend_on_referenced_packages
@@ -48,8 +49,8 @@ class DatabaseHelper {
 
   Future<void> _onCreate(Database db, int version) async {
     await db.execute(User.createSql);
-
     await db.execute(Music.createSql);
+    await db.execute(MusicSource.createSql);
   }
 
   Future<void> _onUpgrade(Database db, int oldVersion, int newVersion) async {

@@ -1,4 +1,12 @@
+import 'dart:io';
+
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
+import 'package:music_barrage_app/common/db/database_helper.dart';
+import 'package:music_barrage_app/common/db/music_source_db.dart';
+import 'package:music_barrage_app/common/model/music/music_source.dart';
+import 'package:music_barrage_app/common/widgets/custom_alert_dialog.dart';
+import 'package:permission_handler/permission_handler.dart';
 
 class AlertDialogWidget extends StatefulWidget {
   const AlertDialogWidget({super.key});
@@ -8,6 +16,47 @@ class AlertDialogWidget extends StatefulWidget {
 }
 
 class _AlertDialogWidgetState extends State<AlertDialogWidget> {
+  List<String> folderPaths = [];
+  String? _folderPath;
+
+//showDialog(
+//           context: context,
+//           builder:
+//               (BuildContext context) {
+//             return CustomAlertDialog(
+//               content:
+//               ListView.builder(
+//                 itemCount:
+//                 _files.length,
+//                 itemBuilder:
+//                     (context, index) {
+//                   print(_files[index]
+//                       .path);
+//                   return ListTile(
+//                       title: Text(
+//                         _files[index]
+//                             .path,
+//                         style: TextStyle(
+//                             color: Theme.of(
+//                                 context)
+//                                 .textTheme
+//                                 .titleSmall
+//                                 ?.color),
+//                       ));
+//                 },
+//               ),
+//             );
+//           },
+//         );
+  Future<void> _pickFolder() async {
+    _folderPath = await FilePicker.platform.getDirectoryPath();
+    folderPaths.add(_folderPath!);
+    var musicSource = MusicSource(
+        sourceName: "本地存储", sourcePath: _folderPath!, sourceType: 'local');
+    MusicSourceDb.insertMusicSource(musicSource.toMap());
+    print("-----------------" + _folderPath! + "-----------------");
+  }
+
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
@@ -53,8 +102,10 @@ class _AlertDialogWidgetState extends State<AlertDialogWidget> {
                           borderRadius: BorderRadius.circular(10), // 圆角
                         ),
                         content: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start, // 内容靠左
-                          mainAxisSize: MainAxisSize.min, // 自适应高度
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          // 内容靠左
+                          mainAxisSize: MainAxisSize.min,
+                          // 自适应高度
                           children: [
                             SizedBox(
                               width: double.infinity, // InkWell宽度占满
@@ -107,7 +158,11 @@ class _AlertDialogWidgetState extends State<AlertDialogWidget> {
                                               width: double.infinity,
                                               // InkWell宽度占满
                                               child: InkWell(
-                                                onTap: () {},
+                                                onTap: () {
+                                                  Navigator.of(context)
+                                                      .pop(); // 关闭前一个弹窗
+                                                  _pickFolder();
+                                                },
                                                 child: Padding(
                                                   padding:
                                                       const EdgeInsets.only(

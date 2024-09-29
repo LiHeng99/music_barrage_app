@@ -55,21 +55,21 @@ class _GlassBottomNavigationBarState extends State<GlassBottomNavigationBar> {
                   IconData(0xe604, fontFamily: 'IconFont'),
                   size: 22.0,
                 ),
-                label: '',
+                label: '推荐',
               ),
               BottomNavigationBarItem(
                 icon: Icon(
                   IconData(0xe699, fontFamily: 'IconFont'),
                   size: 25.0,
                 ),
-                label: '',
+                label: '乐库',
               ),
               BottomNavigationBarItem(
                 icon: Icon(
                   IconData(0xe78b, fontFamily: 'IconFont'),
                   size: 23.0,
                 ),
-                label: '',
+                label: '个人',
               ),
             ],
             currentIndex: widget.currentIndex,
