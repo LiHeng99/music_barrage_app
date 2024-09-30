@@ -44,3 +44,5 @@ android {
 flutter {
     source = "../.."
 }
+apply plugin: 'com.android.application'
+apply plugin: 'kotlin-android'  // 添加这一行，启用 Kotlin 支持

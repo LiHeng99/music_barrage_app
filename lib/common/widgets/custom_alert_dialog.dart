@@ -17,7 +17,10 @@ class CustomAlertDialog extends StatelessWidget {
       title: title,
       content: SizedBox(
         width: MediaQuery.of(context).size.width * 0.6,
-        child: content,
+        child: Padding(
+          padding: const EdgeInsets.only(top: 20, bottom: 0, left: 0, right: 0),
+          child: content,
+        ),
       ),
       actions: [
         TextButton(

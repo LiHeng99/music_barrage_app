@@ -11,7 +11,7 @@ ThemeData lightTheme() {
     extensions: [
       CustomThemeExtension.lightMode,
     ],
-    appBarTheme: AppBarTheme(
+    appBarTheme: const AppBarTheme(
       systemOverlayStyle: SystemUiOverlayStyle(
           statusBarColor: Colors.transparent,
           statusBarIconBrightness: Brightness.dark),
@@ -38,12 +38,24 @@ ThemeData lightTheme() {
       color: Coloors.black, // 设置图标颜色
     ),
     textTheme: const TextTheme(
-      titleSmall: TextStyle(color: Coloors.black), // 主文本颜色
-      // bodyText1: TextStyle(color: Coloors.white), // 主文本颜色
-      // bodyText2: TextStyle(color: Coloors.grey),  // 辅助文本颜色
-      // headline1: TextStyle(color: Coloors.white), // 标题1颜色
-      // headline2: TextStyle(color: Coloors.white), // 标题2颜色
+      displayLarge: TextStyle(color: Colors.black),
+      displayMedium: TextStyle(color: Colors.black),
+      displaySmall: TextStyle(color: Colors.black),
+      headlineLarge: TextStyle(color: Colors.black),
+      headlineMedium: TextStyle(color: Colors.black),
+      headlineSmall: TextStyle(color: Colors.black),
+      titleLarge: TextStyle(color: Colors.black),
+      titleMedium: TextStyle(color: Colors.black),
+      titleSmall: TextStyle(color: Colors.black),
+      bodyLarge: TextStyle(color: Colors.black),
+      bodyMedium: TextStyle(color: Colors.black),
+      bodySmall: TextStyle(color: Colors.grey),
+      labelLarge: TextStyle(color: Colors.black),
+      labelMedium: TextStyle(color: Colors.black),
+      labelSmall: TextStyle(color: Colors.black),
       // 根据需要继续定义其他文本样式
     ),
+    hintColor: Coloors.black,
+    textButtonTheme: const TextButtonThemeData(),
   );
 }

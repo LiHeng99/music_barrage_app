@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:music_barrage_app/common/utils/coloors.dart';
 import 'package:music_barrage_app/feature/search/pages/search_page.dart';
 
 class RecommendAppBarWidget extends StatefulWidget
@@ -16,82 +17,87 @@ class _RecommendAppBarWidgetState extends State<RecommendAppBarWidget> {
   @override
   Widget build(BuildContext context) {
     return AppBar(
-      automaticallyImplyLeading: false,
-      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-      toolbarHeight: 100,
-      titleSpacing: 0,
-      // 去掉左右的间距
-      leading: IconButton(
-        icon: Icon(
-          const IconData(0xe630, fontFamily: 'IconFont'),
-          size: 25.0,
-          color: Theme.of(context).iconTheme.color,
-        ),
-        onPressed: () {
-          Scaffold.of(context).openDrawer(); // 确保在正确的上下文中调用
-        },
-      ),
-      actions: [
-        IconButton(
+        automaticallyImplyLeading: false,
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+        toolbarHeight: 100,
+        titleSpacing: 0,
+        // 去掉左右的间距
+        leading: IconButton(
           icon: Icon(
-            const IconData(0xe609, fontFamily: 'IconFont'),
+            const IconData(0xe630, fontFamily: 'IconFont'),
             size: 25.0,
             color: Theme.of(context).iconTheme.color,
           ),
           onPressed: () {
-            ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(content: Text('听歌识曲')),
-            );
+            Scaffold.of(context).openDrawer(); // 确保在正确的上下文中调用
           },
         ),
-      ],
-      // title: const RecommendAppBarWidget(),
-      title: SizedBox(
+        actions: [
+          IconButton(
+            icon: Icon(
+              const IconData(0xe609, fontFamily: 'IconFont'),
+              size: 25.0,
+              color: Theme.of(context).iconTheme.color,
+            ),
+            onPressed: () {
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(content: Text('听歌识曲')),
+              );
+            },
+          ),
+        ],
+        // title: const RecommendAppBarWidget(),
+
+        title: ClipRRect(
+          borderRadius: BorderRadius.circular(20), // 圆
+          child: Container(
+            height: 35,
+            color: Theme.of(context).textTheme.bodySmall?.color!.withOpacity(0.1), //
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.only(
+                      top: 5, bottom: 5, left: 15, right: 10),
+                  child: Icon(
+                    const IconData(0xe67e, fontFamily: 'IconFont'),
+                    size: 16.0,
+                    color: Theme.of(context).textTheme.bodySmall?.color,
+                  ),
+                ),
+                Expanded(
+                  child: GestureDetector(
+                    onTap: () {
+                      Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                              builder: (context) => const SearchPage()));
+                    },
+                    child: Text(
+                      '此生不换 青鸟飞鱼',
+                      style: TextStyle(
+                          fontWeight: FontWeight.w300, // 字体变细
+                          fontSize: 15,
+                          color: Theme.of(context).textTheme.bodySmall?.color),
+                    ),
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.only(
+                      top: 5, bottom: 5, left: 5, right: 15),
+                  child: Icon(
+                    const IconData(0xe67f, fontFamily: 'IconFont'),
+                    size: 16.0,
+                    color: Theme.of(context).textTheme.bodySmall?.color,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        )
         // const SizedBox(width: 5),
-        height: 35,
-        child: TextField(
-          onTap: () {
-            Navigator.push(context,
-                MaterialPageRoute(builder: (context) => const SearchPage()));
-          },
-          textAlign: TextAlign.center,
-          style: TextStyle(
-            color: Theme.of(context)
-                .textTheme
-                .titleSmall
-                ?.color, // Text color based on theme
-          ),
-          decoration: InputDecoration(
-            hintText: '搜索内容',
-            hintStyle: TextStyle(
-              color: Theme.of(context)
-                  .textTheme
-                  .titleSmall
-                  ?.color, // Hint text color based on theme
-              fontSize: 12, // Hint text font size
-            ),
-            filled: false,
-            fillColor: Theme.of(context).inputDecorationTheme.fillColor,
-            // Background color based on theme
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(50), // Rounded corners
-              borderSide: BorderSide.none,
-            ),
-            enabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(50), // Rounded corners
-              borderSide: BorderSide.none,
-            ),
-            focusedBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(50), // Rounded corners
-              borderSide: BorderSide.none,
-            ),
-            contentPadding:
-                const EdgeInsets.symmetric(vertical: 0, horizontal: 10),
-          ),
-        ),
-      ),
-      // const SizedBox(width: 5),
-      // backgroundColor: Colors.black.withOpacity(0.5),
-    );
+        // backgroundColor: Colors.black.withOpacity(0.5),
+        );
   }
 }

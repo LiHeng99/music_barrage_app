@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:music_barrage_app/common/theme/theme_notifier.dart';
-import 'package:music_barrage_app/feature/home/widgets/select_files_page.dart';
+import 'package:music_barrage_app/common/utils/coloors.dart';
+import 'package:music_barrage_app/common/widgets/custom_alert_dialog.dart';
+import 'package:music_barrage_app/feature/home/pages/select_files_page.dart';
 import 'package:music_barrage_app/feature/login/pages/login_page.dart';
 import 'package:music_barrage_app/common/global/language_notifier.dart';
 import 'package:provider/provider.dart';
@@ -65,6 +67,7 @@ class _CustomDrawerState extends State<CustomDrawer> {
           ),
           // ),
           Card(
+            color: Theme.of(context).scaffoldBackgroundColor.withOpacity(0.85),
             margin:
                 const EdgeInsets.only(top: 5, bottom: 5, left: 15, right: 15),
             child: Column(
@@ -93,7 +96,7 @@ class _CustomDrawerState extends State<CustomDrawer> {
                 ),
                 Padding(
                   padding: const EdgeInsets.only(
-                      right: 16, left: 16, top: 0, bottom: 0),
+                      right: 0, left: 0, top: 0, bottom: 0),
                   child: Divider(
                     color: Colors.grey.withOpacity(0.2), // 线条颜色
                     height: 1, // 线条上下间距
@@ -117,59 +120,94 @@ class _CustomDrawerState extends State<CustomDrawer> {
                           showDialog(
                             context: context,
                             builder: (BuildContext context) {
-                              return AlertDialog(
-                                title: Text(
-                                  '切换语言',
-                                  style: TextStyle(
-                                      color: Theme.of(context)
-                                          .textTheme
-                                          .titleSmall
-                                          ?.color),
-                                ),
+                              return CustomAlertDialog(
                                 content: Column(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: <Widget>[
-                                      RadioListTile<int>(
-                                        title: Text('系统默认'),
-                                        value: 1,
-                                        groupValue: selectedValue,
-                                        onChanged: (int? value) {
-                                          setState(() {
-                                            selectedValue = value;
-                                          });
-                                        },
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: <Widget>[
+                                    InkWell(
+                                      onTap: () {
+                                        selectedValue = 1;
+                                      },
+                                      child: Padding(
+                                        padding: const EdgeInsets.all(20.0),
+                                        child: Row(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.spaceBetween,
+                                          children: [
+                                            Text(
+                                              '系统默认',
+                                              style: TextStyle(
+                                                  fontSize: 16,
+                                                  color: Theme.of(context)
+                                                      .textTheme
+                                                      .titleSmall
+                                                      ?.color),
+                                            ),
+                                            if (selectedValue == 1)
+                                              const Icon(Icons.check,
+                                                  color: Colors.green),
+                                          ],
+                                        ),
                                       ),
-                                      RadioListTile<int>(
-                                        title: Text('简体中文'),
-                                        value: 2,
-                                        groupValue: selectedValue,
-                                        onChanged: (int? value) {
-                                          languageNotifier.setLocale(Locale('zh'));
-                                          setState(() {
-                                            selectedValue = value;
-                                          });
-                                        },
+                                    ),
+                                    InkWell(
+                                      onTap: () {
+                                        selectedValue = 2;
+                                        languageNotifier
+                                            .setLocale(Locale('zh'));
+                                      },
+                                      child: Padding(
+                                        padding: const EdgeInsets.all(20.0),
+                                        child: Row(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.spaceBetween,
+                                          children: [
+                                            Text(
+                                              '简体中文',
+                                              style: TextStyle(
+                                                  fontSize: 16,
+                                                  color: Theme.of(context)
+                                                      .textTheme
+                                                      .titleSmall
+                                                      ?.color),
+                                            ),
+                                            if (selectedValue == 2)
+                                              const Icon(Icons.check,
+                                                  color: Colors.green),
+                                          ],
+                                        ),
                                       ),
-                                      RadioListTile<int>(
-                                        title: Text('English'),
-                                        value: 3,
-                                        groupValue: selectedValue,
-                                        onChanged: (int? value) {
-                                          languageNotifier.setLocale(Locale('en'));
-                                          setState(() {
-                                            selectedValue = value;
-                                          });
-                                        },
+                                    ),
+                                    InkWell(
+                                      onTap: () {
+                                        selectedValue = 3;
+                                        languageNotifier
+                                            .setLocale(Locale('en'));
+                                      },
+                                      child: Padding(
+                                        padding: const EdgeInsets.all(20.0),
+                                        child: Row(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.spaceBetween,
+                                          children: [
+                                            Text(
+                                              'English',
+                                              style: TextStyle(
+                                                  fontSize: 16,
+                                                  color: Theme.of(context)
+                                                      .textTheme
+                                                      .titleSmall
+                                                      ?.color),
+                                            ),
+                                            if (selectedValue == 3)
+                                              const Icon(Icons.check,
+                                                  color: Colors.green),
+                                          ],
+                                        ),
                                       ),
-                                    ]),
-                                actions: [
-                                  TextButton(
-                                    onPressed: () {
-                                      Navigator.of(context).pop(); // 关闭弹框
-                                    },
-                                    child: Text('确认'),
-                                  ),
-                                ],
+                                    ),
+                                  ],
+                                ),
                               );
                             },
                           );
@@ -186,22 +224,26 @@ class _CustomDrawerState extends State<CustomDrawer> {
                   ),
                 ),
                 Padding(
-                  padding: const EdgeInsets.only(right: 16, left: 16),
+                  padding: const EdgeInsets.only(right: 0, left: 0),
                   child: Divider(
                     color: Colors.grey.withOpacity(0.2), // 线条颜色
                     height: 1, // 线条上下间距
                     thickness: 1, // 线条粗细
                   ),
                 ),
-                GestureDetector(
+                InkWell(
                   onTap: () {
                     Navigator.push(
                       context,
-                      MaterialPageRoute(builder: (context) => const SelectFilesPage()),
+                      MaterialPageRoute(
+                          builder: (context) => const SelectFilesPage()),
                     );
                   },
+                  // width: double.infinity,
+                  // color: Coloors.white,
                   child: Row(
-                    mainAxisAlignment: MainAxisAlignment.start, // 图标和文字从左开始排列
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    // 图标和文字从左开始排列
                     children: [
                       const Padding(
                         padding: EdgeInsets.all(12.0),
@@ -211,20 +253,20 @@ class _CustomDrawerState extends State<CustomDrawer> {
                         '歌曲源',
                         style: TextStyle(
                             color:
-                            Theme.of(context).textTheme.titleSmall?.color),
-                      )
+                                Theme.of(context).textTheme.titleSmall?.color),
+                      ),
                     ],
                   ),
                 ),
                 Padding(
-                  padding: const EdgeInsets.only(right: 16, left: 16),
+                  padding: const EdgeInsets.only(right: 0, left: 0),
                   child: Divider(
                     color: Colors.grey.withOpacity(0.2), // 线条颜色
                     height: 1, // 线条上下间距
                     thickness: 1, // 线条粗细
                   ),
                 ),
-                GestureDetector(
+                InkWell(
                   onTap: () {
                     Navigator.pushReplacement(
                       context,
@@ -249,14 +291,18 @@ class _CustomDrawerState extends State<CustomDrawer> {
                   ),
                 ),
                 Padding(
-                  padding: const EdgeInsets.only(right: 16, left: 16),
+                  padding: const EdgeInsets.only(right: 0, left: 0),
                   child: Divider(
                     color: Colors.grey.withOpacity(0.2), // 线条颜色
                     height: 1, // 线条上下间距
                     thickness: 1, // 线条粗细
                   ),
                 ),
-                GestureDetector(
+                InkWell(
+                  borderRadius: const BorderRadius.only(
+                    bottomLeft: Radius.circular(12), // 左下角圆角
+                    bottomRight: Radius.circular(12), // 右下角圆角
+                  ),
                   onTap: () {
                     Navigator.pushReplacement(
                       context,

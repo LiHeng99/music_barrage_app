@@ -17,3 +17,18 @@ tasks.register("clean", Delete) {
     delete rootProject.buildDir
 }
 
+buildscript {
+    ext.kotlin_version = '1.8.0'  // 确保你有 Kotlin 版本号
+    repositories {
+        maven {url 'https://maven.aliyun.com/repository/central'}
+        maven {url 'https://maven.aliyun.com/repository/public'}
+        maven {url 'https://maven.aliyun.com/repository/google'}
+        maven {url 'https://maven.aliyun.com/repository/gradle-plugin'}
+//        google()
+//        mavenCentral()
+    }
+    dependencies {
+        classpath 'com.android.tools.build:gradle:7.0.2'
+        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"  // 添加 Kotlin 插件
+    }
+}
