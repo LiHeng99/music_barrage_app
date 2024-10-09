@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:music_barrage_app/common/widgets/custom_page.dart';
 import 'package:music_barrage_app/feature/login/pages/login_page.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -16,7 +17,7 @@ class _SplashScreen extends State<SplashScreen> {
     Future.delayed(const Duration(seconds: 3), () {
       Navigator.pushReplacement(
         context,
-        MaterialPageRoute(builder: (context) => const LoginPage()),
+        MaterialPageRoute(builder: (context) => const CustomPage()),
       );
     });
   }

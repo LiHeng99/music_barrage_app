@@ -23,7 +23,8 @@ class _SearchPageState extends State<SearchPage> {
             color: Theme.of(context).iconTheme.color,
           ),
           onPressed: () {
-            Scaffold.of(context).openDrawer(); // 确保在正确的上下文中调用
+            Navigator.of(context).pop();
+            // Scaffold.of(context).openDrawer(); // 确保在正确的上下文中调用
           },
         ),
         actions: [
@@ -70,7 +71,7 @@ class _SearchPageState extends State<SearchPage> {
                         size: 16.0,
                         color: Theme.of(context).textTheme.bodySmall?.color,
                       ),
-                      hintText: '青鸟飞鱼',
+                      hintText: '此生不换 青鸟飞鱼',
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(32.0),
                       ),
@@ -85,7 +86,7 @@ class _SearchPageState extends State<SearchPage> {
                       ),
                       focusedBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(32.0),
-                        borderSide: BorderSide(
+                        borderSide: const BorderSide(
                           color: Colors.white,
                           //     .withOpacity(0.8), // 选中（输入时）的边框颜色
                           width: 1.0,
@@ -99,7 +100,7 @@ class _SearchPageState extends State<SearchPage> {
           ),
         ),
       ),
-      body: Container(child: Center(child: Text('搜索页面'))),
+      body: const Center(child: Text('搜索页面')),
     );
   }
 }

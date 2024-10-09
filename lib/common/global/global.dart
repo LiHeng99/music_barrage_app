@@ -1,19 +1,17 @@
-// 提供五套可选主题色
-// const _themes = <MaterialColor>[
-//   Colors.blue,
-//   Colors.cyan,
-//   Colors.teal,
-//   Colors.green,
-//   Colors.red,
-// ];
+import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:music_barrage_app/http/cache_object.dart';
+import 'package:music_barrage_app/models/user.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-class Global {
+class Global extends ChangeNotifier{
   static late SharedPreferences _prefs;
   static String token = "";
+
+  // 用户信息
+  static User? _user;
+
   // static Profile profile = Profile();
   // 网络缓存对象
   static NetCache netCache = NetCache();
@@ -23,6 +21,7 @@ class Global {
 
   // 是否为release版
   static bool get isRelease => bool.fromEnvironment("dart.vm.product");
+  User? get user => _user;
 
   //初始化全局信息，会在APP启动时执行
   static Future init() async {
@@ -50,6 +49,13 @@ class Global {
     // Git.init();
   }
 
+  static setUser(User? user){
+    _user = user;
+    // notifyListeners(); // 通知所有监听者语言已变化
+  }
+
+// 持久化用户信息
+  static saveUser() => _prefs.setString("user", jsonEncode(_user?.toJson()));
 // 持久化Profile信息
 // static saveProfile() =>
 //     _prefs.setString("profile", jsonEncode(profile.toJson()));

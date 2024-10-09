@@ -1,7 +1,9 @@
 import 'dart:io';
 
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:music_barrage_app/common/model/music/music_source.dart';
+import 'package:music_barrage_app/common/utils/storage_permission.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 class FileListPage extends StatefulWidget {
@@ -19,68 +21,59 @@ class _FileListPageState extends State<FileListPage> {
   @override
   void initState() {
     super.initState();
-    _requestPermission().then((granted) {
-      if (granted) {
-        _files = _fetchFiles(widget.musicSource.sourcePath);
-      } else {
-        // 没有权限时的处理
-        setState(() {
-          _files = Future.error('没有存储访问权限');
-        });
-      }
-    });
+    pickDirectory();
+    // getStoragePermission().then((granted) {
+    //   if (granted) {
+    //     List<FileSystemEntity> files = await _fetchFiles(widget.musicSource.sourcePath);
+    //     setState(() {
+    //       _files = files;
+    //     });
+    //   } else {
+    //     checkPermission();
+    //     // 没有权限时的处理
+    //     setState(() {
+    //       _files = Future.error('没有存储访问权限');
+    //     });
+    //   }
+    // });
+  }
+  Future<void> pickDirectory() async {
+    String? directoryPath = await FilePicker.platform.getDirectoryPath();
+    if (directoryPath != null) {
+      await fetchFiles(directoryPath);
+    } else {
+      print("No directory selected");
+    }
   }
 
-  Future<bool> _requestPermission() async {
-    // 检查并请求存储权限
-    if (Platform.isAndroid) {
-      // 针对 Android 13 及以上版本
-      if (await Permission.storage.isDenied) {
-        // 请求 READ_EXTERNAL_STORAGE 权限
-        var status = await Permission.storage.request();
-        if (status.isGranted) return true;
-      }
-
-      // 针对 Android 13
-      if (await Permission.photos.isDenied ||
-          await Permission.videos.isDenied ||
-          await Permission.audio.isDenied) {
-        var statuses = await [
-          Permission.photos,
-          Permission.videos,
-          Permission.audio,
-        ].request();
-
-        if (statuses[Permission.photos]!.isGranted &&
-            statuses[Permission.videos]!.isGranted &&
-            statuses[Permission.audio]!.isGranted) {
-          return true;
-        }
-      }
+  Future<void> fetchFiles(String path) async {
+    if (await Permission.storage.request().isGranted) {
+      List<FileSystemEntity> files = await _fetchFiles(path);
+      setState(() {
+        _files = files; // 更新文件列表
+      });
     } else {
-      // 对于 iOS 或其他平台，可以根据需要添加权限请求
-      return true;
+      print("Storage permission denied");
     }
-    return false;
   }
 
   Future<List<FileSystemEntity>> _fetchFiles(String path) async {
-    final directory = Directory(path);
-    return directory.listSync(); // 列出目录下的文件和文件夹
+    try {
+      final directory = Directory(path);
+      if (await directory.exists()) {
+        print("Directory exists: $path");
+        // 使用 list() 获取异步列表并转换为 List<FileSystemEntity>
+        return await directory.list().toList(); // 确保返回 Future<List<FileSystemEntity>>
+      } else {
+        print("Directory does not exist: $path");
+        return []; // 返回一个空的列表
+      }
+    } catch (e) {
+      print('Error fetching files: $e');
+      return []; // 返回一个空的列表
+    }
   }
 
-  // @override
-  // void initState() {
-  //   super.initState();
-  //   _files = _fetchFiles(widget.musicSource.sourcePath);
-  // }
-  //
-  // Future<List<FileSystemEntity>> _fetchFiles(String path) async {
-  //
-  //
-  //   final directory = Directory(path);
-  //   return directory.listSync(); // 列出目录下的文件和文件夹
-  // }
 
   @override
   Widget build(BuildContext context) {
@@ -90,7 +83,7 @@ class _FileListPageState extends State<FileListPage> {
         title: Center(
           child: Text(
             widget.musicSource.sourceName,
-            style: TextStyle(fontSize: 16),
+            style: const TextStyle(fontSize: 16),
           ),
         ),
         leading: IconButton(
@@ -149,7 +142,9 @@ class _FileListPageState extends State<FileListPage> {
                 ),
                 title: Text(file.path.split('/').last), // 只显示文件名
                 onTap: () {
+                  print(isDirectory);
                   if (isDirectory) {
+                    // print(isDirectory);
                     // 如果是文件夹，打开新页面展示文件夹内容
                     // Navigator.push(
                     //   context,
@@ -159,21 +154,21 @@ class _FileListPageState extends State<FileListPage> {
                     // );
                   } else {
                     // 如果是文件，弹出对话框显示文件信息
-                    showDialog(
-                      context: context,
-                      builder: (BuildContext context) {
-                        return AlertDialog(
-                          title: Text('文件详情'),
-                          content: Text('文件路径: ${file.path}'),
-                          actions: [
-                            TextButton(
-                              onPressed: () => Navigator.pop(context),
-                              child: const Text('关闭'),
-                            ),
-                          ],
-                        );
-                      },
-                    );
+                    // showDialog(
+                    //   context: context,
+                    //   builder: (BuildContext context) {
+                    //     return AlertDialog(
+                    //       title: const Text('文件详情'),
+                    //       content: Text('文件路径: ${file.path}'),
+                    //       actions: [
+                    //         TextButton(
+                    //           onPressed: () => Navigator.pop(context),
+                    //           child: const Text('关闭'),
+                    //         ),
+                    //       ],
+                    //     );
+                    //   },
+                    // );
                   }
                 },
               );

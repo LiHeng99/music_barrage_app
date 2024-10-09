@@ -74,6 +74,7 @@ class _SelectFilesPageState extends State<SelectFilesPage> {
               itemBuilder: (BuildContext context, int index) {
                 return InkWell(
                   onTap: () {
+                    print(_musicSourceList.length);
                     Navigator.push(
                       context,
                       MaterialPageRoute(

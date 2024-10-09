@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:music_barrage_app/common/global/global.dart';
 import 'package:music_barrage_app/common/theme/theme_notifier.dart';
 import 'package:music_barrage_app/common/utils/coloors.dart';
 import 'package:music_barrage_app/common/widgets/custom_alert_dialog.dart';
 import 'package:music_barrage_app/feature/home/pages/select_files_page.dart';
 import 'package:music_barrage_app/feature/login/pages/login_page.dart';
 import 'package:music_barrage_app/common/global/language_notifier.dart';
+import 'package:music_barrage_app/models/user.dart';
 import 'package:provider/provider.dart';
 
 class CustomDrawer extends StatefulWidget {
@@ -29,6 +31,9 @@ class _CustomDrawerState extends State<CustomDrawer> {
     int? selectedValue = 1; // 默认选中的值
     final languageNotifier = Provider.of<LanguageNotifier>(context);
     _ThemeSwitch = Provider.of<ThemeNotifier>(context).isDarkMode;
+
+    //用户信息
+    var user = Provider.of<Global>(context).user;
     return Drawer(
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       child: ListView(
@@ -37,17 +42,39 @@ class _CustomDrawerState extends State<CustomDrawer> {
             leading: ClipRRect(
               borderRadius: BorderRadius.zero, // 直角边框
               child: ClipOval(
-                child: Image.network(
-                  'http://182.92.157.51:9000/apps/images/7c64f12bddff2d3e27e68d740580a7e.jpg',
-                  width: 30, // 图片宽度
-                  height: 30, // 图片高度
-                  fit: BoxFit.cover, // 保持图片比例填充
-                ),
-              ),
+                  child: user != null
+                      ? Image.network(
+                          user.headerImg,
+                          width: 30, // 图片宽度
+                          height: 30, // 图片高度
+                          fit: BoxFit.cover, // 保持图片比例填充
+                        )
+                      : const SizedBox(
+                          // width: 10,
+                          // height: 20,
+                          )),
             ),
-            title: Text('何以解忧_H'),
+            title: user != null
+                ? Text(user.nickName)
+                : Row(
+                    children: [
+                      const Text('立即登录'),
+                      Icon(
+                        const IconData(0xe667, fontFamily: 'IconFont'),
+                        size: 18.0,
+                        color: Theme.of(context).iconTheme.color,
+                      ),
+                    ],
+                  ),
             onTap: () {
-              Navigator.pushReplacementNamed(context, '/');
+              if (user == null) {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => const LoginPage()),
+                );
+              } else {
+
+              }
             },
           ),
           // ListTile(
@@ -304,6 +331,7 @@ class _CustomDrawerState extends State<CustomDrawer> {
                     bottomRight: Radius.circular(12), // 右下角圆角
                   ),
                   onTap: () {
+                    Global.setUser(null);
                     Navigator.pushReplacement(
                       context,
                       MaterialPageRoute(

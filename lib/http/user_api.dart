@@ -30,7 +30,9 @@ class UserApi {
         // 解析用户信息
         if (data.containsKey('user') && data['user'] is Map<String, dynamic>) {
           Map<String, dynamic> userMap = data['user'];
-          return User.fromJson(userMap); // 使用 User.fromJson 正确解析
+          User user = User.fromJson(userMap);
+          Global.setUser(user);
+          return user; // 使用 User.fromJson 正确解析
         } else {
           throw Exception('User data is missing or invalid');
         }

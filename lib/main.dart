@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:music_barrage_app/common/global/global.dart';
 import 'package:music_barrage_app/common/player/player_state.dart';
 import 'package:music_barrage_app/common/theme/dark_theme.dart';
 import 'package:music_barrage_app/common/theme/light_theme.dart';
@@ -24,6 +25,7 @@ void main() {
         ChangeNotifierProvider(create: (_) => ThemeNotifier()),
         ChangeNotifierProvider(create: (_) => PlayerState()),
         ChangeNotifierProvider(create: (_) => GlassBottomNavigationNotifier()),
+        ChangeNotifierProvider(create: (_) => Global()),
       ],
       child: const MusicBarrageApp(),
     ),
