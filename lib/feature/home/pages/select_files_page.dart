@@ -61,7 +61,12 @@ class _SelectFilesPageState extends State<SelectFilesPage> {
                 builder: (BuildContext context) {
                   return const AlertDialogWidget();
                 },
-              );
+              ).then((value) {
+                // 这里写关闭对话框后的操作
+                _loadMusicSources(); // 执行你想要的函数
+                setState(() {}); // 更新状态以重建 UI
+              });
+
             },
           ),
         ],
@@ -79,7 +84,10 @@ class _SelectFilesPageState extends State<SelectFilesPage> {
                       context,
                       MaterialPageRoute(
                         builder: (context) => FileListPage(
-                          musicSource: _musicSourceList[index],
+                          sourceName: _musicSourceList[index].sourceName,
+                          sourcePath: _musicSourceList[index].sourcePath,
+                          sourceType: _musicSourceList[index].sourceType,
+                          // musicSource: _musicSourceList[index],
                         ),
                       ),
                     );
@@ -133,6 +141,7 @@ class _SelectFilesPageState extends State<SelectFilesPage> {
                             ],
                           ),
                         ),
+                        //刷新
                         Padding(
                           padding: const EdgeInsets.only(
                               bottom: 0, top: 0, left: 0, right: 0),
@@ -141,9 +150,14 @@ class _SelectFilesPageState extends State<SelectFilesPage> {
                               IconData(0xe691, fontFamily: 'IconFont'),
                               size: 22.0,
                             ),
-                            onPressed: () {},
+                            onPressed: () {
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                const SnackBar(content: Text('刷新')),
+                              );
+                            },
                           ),
                         ),
+                        //删除
                         Padding(
                           padding: const EdgeInsets.only(
                               bottom: 0, top: 0, left: 0, right: 0),
@@ -152,7 +166,14 @@ class _SelectFilesPageState extends State<SelectFilesPage> {
                               IconData(0xe666, fontFamily: 'IconFont'),
                               size: 22.0,
                             ),
-                            onPressed: () {},
+                            onPressed: () {
+                              MusicSourceDb.deleteMusicSource(_musicSourceList[index].id!);
+                              _loadMusicSources();
+                              // setState(() {}); // 更新状态以重建 UI
+                              // ScaffoldMessenger.of(context).showSnackBar(
+                              //   const SnackBar(content: Text('删除成功')),
+                              // );
+                            },
                           ),
                         ),
                       ],

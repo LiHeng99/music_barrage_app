@@ -56,10 +56,13 @@ class _FullScreenPlayerImageState extends State<FullScreenPlayerImage>
   }
 
   void _onPlayerStateChanged(AnimationStatus status) {
-    if (playerState.isPlaying) {
-      _controller.repeat();
-    } else {
-      _controller.stop();
+    // 确保动画控制器没有被释放
+    if (_controller.isAnimating) {
+      if (playerState.isPlaying) {
+        _controller.repeat();
+      } else {
+        _controller.stop();
+      }
     }
   }
 

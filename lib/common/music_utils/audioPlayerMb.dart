@@ -23,6 +23,7 @@ class AudioPlayerMb {
   Future<int> playAudio(String path) async {
     try {
       // await _audioPlayer.setSourceDeviceFile(path);
+      // var encodeComponent = Uri.encodeComponent(path);
       await _audioPlayer.play(UrlSource(path));
       return 1;
     } catch (e) {
@@ -41,7 +42,8 @@ class AudioPlayerMb {
   // 根据本地url播放
   Future<void> playLocal(String path) async {
     try {
-      _audioPlayer.play(UrlSource(path));
+      var encodeComponent = Uri.encodeComponent(path);
+      _audioPlayer.play(UrlSource(encodeComponent));
     } catch (e) {
       log("播放报错 ==> $e");
     }

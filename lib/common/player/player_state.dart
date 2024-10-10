@@ -51,7 +51,8 @@ class PlayerState extends ChangeNotifier {
     if (_music == null) {
       return 0; //播放失败
     }
-    final res = AudioPlayerMb().playAudio(_music!.audioUrl);
+    String decodedPath = Uri.decodeFull(_music!.audioUrl);
+    final res = AudioPlayerMb().playAudio(decodedPath);
     notifyListeners();
     res.then((value) => {log(value.toString())});
     return res;

@@ -17,10 +17,13 @@ class FullScreenPlayerSlider extends StatefulWidget {
 class _FullScreenPlayerSliderState extends State<FullScreenPlayerSlider> {
   //进度条
   double progress = 0.0;
+
   //当前秒数
   int currentSecond = 0;
+
   //当前时间
   String currentTime = "00:00";
+
   //总时间
   String totalTime = "00:00";
   late Timer _timer;
@@ -75,6 +78,8 @@ class _FullScreenPlayerSliderState extends State<FullScreenPlayerSlider> {
           currentSecond = event.inSeconds;
           setState(() {
             currentTime = MusicTimeUtils.formatSeconds(currentSecond);
+            // progress =
+            //     (currentSecond / playerState.music.duration).clamp(0.0, 1.0);
             progress = currentSecond / playerState.music.duration;
           });
         }
